@@ -44,8 +44,8 @@ class Background(NamedTuple):
 
 
 BACKGROUNDS = {
-    # 融合：三材料配方（思维矩阵锭）要多一个输入槽，面板统一加高一行
-    "fusion": Background((0x3F, 0xA9, 0xC9, 0xFF), 51, 74),
+    # 融合：左侧为三列两行标准槽框，箭头和产物垂直居中。
+    "fusion": Background((0x3F, 0xA9, 0xC9, 0xFF), 66, 74, 23, 122),
     "reshaping": Background((0x60, 0xD6, 0x84, 0xFF), 51),
     "right_click_block": Background((0x3F, 0xA9, 0xC9, 0xFF), 51),
     "twisting": Background((0x4F, 0xF0, 0xC0, 0xFF), 41),

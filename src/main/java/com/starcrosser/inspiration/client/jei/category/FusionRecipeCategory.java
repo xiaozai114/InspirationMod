@@ -16,8 +16,10 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 
 /**
  * 物质融合器的 JEI 分类。
@@ -26,14 +28,20 @@ import org.jetbrains.annotations.Nullable;
  */
 public class FusionRecipeCategory implements IRecipeCategory<FusionRecipe> {
 
+    private static final int INPUT_COLUMNS = 3;
+    private static final int INPUT_ROWS = 2;
+    private static final int SLOT_PITCH = 18;
+
     private final IDrawable background;
     private final IDrawable icon;
+    private final IDrawable emptySlot;
 
     public FusionRecipeCategory(IGuiHelper guiHelper) {
         // 背景尺寸必须与 getWidth()/getHeight() 一致，否则会被拉伸或截掉一块
         this.background = JeiLayout.backgroundDrawable(guiHelper, "fusion",
-                JeiLayout.WIDTH, JeiLayout.TALL_HEIGHT);
+                JeiLayout.GRID_WIDTH, JeiLayout.TALL_HEIGHT);
         this.icon = guiHelper.createDrawableItemStack(new ItemStack(ModMachines.MATTER_FUSION_MACHINE.getBlock()));
+        this.emptySlot = guiHelper.getSlotDrawable();
     }
 
     @Override
@@ -48,7 +56,7 @@ public class FusionRecipeCategory implements IRecipeCategory<FusionRecipe> {
 
     @Override
     public int getWidth() {
-        return JeiLayout.WIDTH;
+        return JeiLayout.GRID_WIDTH;
     }
 
     @Override
@@ -70,27 +78,32 @@ public class FusionRecipeCategory implements IRecipeCategory<FusionRecipe> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, FusionRecipe recipe, IFocusGroup focuses) {
-        JeiSlots.input(builder, JeiLayout.FIRST_INPUT_X, JeiLayout.SLOT_Y,
-                recipe.firstInput(), recipe.firstCount());
-        JeiSlots.input(builder, JeiLayout.SECOND_INPUT_X, JeiLayout.SLOT_Y,
-                recipe.secondInput(), recipe.secondCount());
-        builder.addOutputSlot(JeiLayout.OUTPUT_X, JeiLayout.SLOT_Y)
+        List<Ingredient> ingredients = recipe.ingredients();
+        int[] counts = recipe.counts();
+        for (int i = 0; i < ingredients.size(); i++) {
+            JeiSlots.input(builder, inputX(i), inputY(i), ingredients.get(i), counts[i]);
+        }
+        builder.addOutputSlot(JeiLayout.GRID_OUTPUT_X, JeiLayout.GRID_ROW_Y + SLOT_PITCH / 2)
                 .setOutputSlotBackground()
                 .addItemStack(recipe.result());
-        if (recipe.hasThirdInput()) {
-            JeiSlots.input(builder, JeiLayout.THIRD_INPUT_X, JeiLayout.THIRD_INPUT_Y,
-                    recipe.thirdInput(), recipe.thirdCount());
-        }
-        if (recipe.hasFourthInput()) {
-            JeiSlots.input(builder, JeiLayout.FOURTH_INPUT_X, JeiLayout.FOURTH_INPUT_Y,
-                    recipe.fourthInput(), recipe.fourthCount());
-        }
     }
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, FusionRecipe recipe, IFocusGroup focuses) {
-        builder.addText(MachineRecipeText.baseLines(recipe.duration(), recipe.energyPerTick()), JeiLayout.WIDTH - 2, 20)
+        // 空框沿用 JEI 标准槽的 1 像素边距，只有配方中的材料会成为可交互的输入槽。
+        for (int i = recipe.ingredients().size(); i < INPUT_COLUMNS * INPUT_ROWS; i++) {
+            builder.addDrawableWidget(emptySlot).setPosition(inputX(i) - 1, inputY(i) - 1);
+        }
+        builder.addText(MachineRecipeText.baseLines(recipe.duration(), recipe.energyPerTick()), getWidth() - 2, 20)
                 .setPosition(1, JeiLayout.TALL_TEXT_Y)
                 .setTextAlignment(HorizontalAlignment.CENTER);
+    }
+
+    private static int inputX(int index) {
+        return JeiLayout.GRID_COLUMN_X + index % INPUT_COLUMNS * SLOT_PITCH;
+    }
+
+    private static int inputY(int index) {
+        return JeiLayout.GRID_ROW_Y + index / INPUT_COLUMNS * SLOT_PITCH;
     }
 }
