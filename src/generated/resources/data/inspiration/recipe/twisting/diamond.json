@@ -8,6 +8,9 @@
     },
     {
       "item": "minecraft:deepslate_diamond_ore"
+    },
+    {
+      "item": "inspiration:abyss_diamond_ore"
     }
   ],
   "result": {

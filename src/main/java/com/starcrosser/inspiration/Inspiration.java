@@ -1,6 +1,9 @@
 package com.starcrosser.inspiration;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+
 import com.starcrosser.inspiration.block.ModBlocks;
+import com.starcrosser.inspiration.abyss.worldgen.AbyssCarvers;
 import com.starcrosser.inspiration.config.Config;
 import com.starcrosser.inspiration.effect.ModEffects;
 import com.starcrosser.inspiration.entity.ModEntities;
@@ -72,9 +75,11 @@ public class Inspiration {
         RadiationAttachments.register(modEventBus);
         InspirationValue.register(modEventBus);
         ModFluids.register(modEventBus);
+        AbyssCarvers.register(modEventBus);
         ModEffects.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
         ModBlocks.register(modEventBus);
+        AbyssContent.register(modEventBus);
         // 强化/强能 TNT 点燃后生成的实体类型，必须注册，否则客户端绑定渲染器时拿到的是未绑定值
         ModEntities.ENTITIES.register(modEventBus);
         ModVoidEnergy.register(modEventBus);

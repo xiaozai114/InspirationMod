@@ -1,5 +1,7 @@
 package com.starcrosser.inspiration.datagen;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+
 import com.hrznstudio.titanium.block.RotatableBlock;
 import com.hrznstudio.titanium.module.BlockWithTile;
 import com.starcrosser.inspiration.Inspiration;
@@ -34,6 +36,9 @@ public class ModBlockStatesProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+        simpleBlock(AbyssContent.ABYSSAL_STONE.get());
+        simpleBlock(AbyssContent.ABYSSAL_COBBLESTONE.get());
+        simpleBlock(AbyssContent.HARDENED_BEDROCK.get());
         // 褐煤块
         simpleBlock(ModBlocks.LIGNITE_BLOCK.get(), cubeAll(ModBlocks.LIGNITE_BLOCK.get()));
         // 红石锭块

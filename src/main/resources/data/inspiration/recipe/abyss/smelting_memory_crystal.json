@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "memory_crystal",
+  "ingredient": {
+    "item": "inspiration:abyss_memory_crystal_ore"
+  },
+  "result": {
+    "id": "inspiration:memory_crystal"
+  }
+}

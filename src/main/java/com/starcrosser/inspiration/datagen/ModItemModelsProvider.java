@@ -1,5 +1,7 @@
 package com.starcrosser.inspiration.datagen;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+
 import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.block.ModBlocks;
 import com.starcrosser.inspiration.item.ModItems;
@@ -18,6 +20,10 @@ public class ModItemModelsProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
+        basicItem(AbyssContent.TELEPORT_STONE.get());
+        blockItem(AbyssContent.ABYSSAL_STONE.get());
+        blockItem(AbyssContent.ABYSSAL_COBBLESTONE.get());
+        blockItem(AbyssContent.HARDENED_BEDROCK.get());
         // ========== 普通物品（generated） ==========
         basicItem(ModItems.INSPIRATION.get());
         basicItem(ModItems.ENERGIZED_GOLDEN_APPLE.get());
@@ -155,7 +161,6 @@ public class ModItemModelsProvider extends ItemModelProvider {
         handheldItem(ModItems.ENERGIZED_JADE_STEEL_AXE.get());
         handheldItem(ModItems.HEAD_HUNTER_AXE.get());
         handheldItem(ModItems.STORM_SWORD.get());
-        handheldItem(ModItems.WORLD_BREAKER.get());
         handheldItem(ModItems.BASALT_ALLOY_FIRESTRIKER.get());
 
 

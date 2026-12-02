@@ -59,15 +59,6 @@ public final class SmithingRecipes {
                 .unlocks("has_exp_hoe", has(ModItems.EXP_HOE.get()))
                 .save(recipeOutput, "scythe_of_death_smithing");
 
-        // 世界破坏者（默认 ID "world_breaker"）
-        SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(ModItems.UNSTABLE_SMITHING_TEMPLATE.get()),
-                        Ingredient.of(ModItems.EXP_PICKAXE.get()),
-                        Ingredient.of(ModMaterials.EXTREME_ALLOY.item().get()),
-                        RecipeCategory.TOOLS, ModItems.WORLD_BREAKER.get())
-                .unlocks("has_extreme_alloy", has(ModMaterials.EXTREME_ALLOY.item().get()))
-                .save(recipeOutput,"world_breaker_smithing");
-
         // ========== 翡翠钢升级：模板 + 灵感工具 + 翡翠钢锭 ==========
         buildJadeSteelUpgrades(recipeOutput);
         buildEnergizedJadeSteelUpgrades(recipeOutput);

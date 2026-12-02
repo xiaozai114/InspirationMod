@@ -1,5 +1,7 @@
 package com.starcrosser.inspiration.datagen;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+
 import com.starcrosser.inspiration.block.ModBlocks;
 import com.starcrosser.inspiration.voidenergy.ModVoidEnergy;
 import com.starcrosser.inspiration.injection.ModInjection;
@@ -35,6 +37,8 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        addCrystalDrop(AbyssContent.ABYSSAL_STONE.get(), AbyssContent.ABYSSAL_COBBLESTONE.get().asItem());
+        dropSelf(AbyssContent.ABYSSAL_COBBLESTONE.get());
         dropSelf(ModBlocks.LIGNITE_BLOCK.get());
         dropSelf(ModBlocks.INTENSIFIED_TNT.get());
         dropSelf(ModBlocks.CESIUM_SALT_BLOCK.get());
@@ -117,6 +121,8 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         blocks.add(ModInjection.INJECTION_GUN.getBlock());
         blocks.add(ModInjection.VOID_INJECTION_GUN.getBlock());
         blocks.add(ModVoidEnergy.CRACKED_BEDROCK.get());
+        blocks.add(AbyssContent.ABYSSAL_STONE.get());
+        blocks.add(AbyssContent.ABYSSAL_COBBLESTONE.get());
         blocks.add(ModVoidEnergy.VOID_ENERGY_EXTRACTOR.get());
         blocks.add(ModVoidEnergy.VOID_ENERGY_COLLECTOR.get());
         blocks.add(ModVoidEnergy.VOID_ENERGY_RELAY.get());

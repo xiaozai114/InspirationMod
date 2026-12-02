@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "inspiration:block/abyss_log_top",
+    "side": "inspiration:block/abyss_log"
+  }
+}

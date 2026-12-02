@@ -86,9 +86,6 @@ public class ModItems {
     public static final DeferredItem<Item> EXP_PICKAXE=
             ITEMS.register("exp_pickaxe", () ->new ExperiencePickaxe(ModToolTiers.withDurability(Tiers.DIAMOND, ToolDurability.EXP_PICKAXE), 0, -2.4F, 1,
                     new Item.Properties().rarity(Rarity.RARE)));
-    public static final DeferredItem<Item> WORLD_BREAKER=
-            ITEMS.register("world_breaker", () ->new BedrockPickaxe(ModToolTiers.withDurability(Tiers.NETHERITE, ToolDurability.WORLD_BREAKER), 0, -2.0F,
-                    new Item.Properties().rarity(Rarity.EPIC)));
     public static final DeferredItem<Item> EXP_HOE=
             ITEMS.register("exp_hoe", () ->new ExperienceHoe(ModToolTiers.withDurability(Tiers.IRON, ToolDurability.EXP_HOE), -2.0F, 0.0F, 1,
                     new Item.Properties().rarity(Rarity.RARE)));

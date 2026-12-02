@@ -25,7 +25,7 @@ TEMPLATE = Path(__file__).resolve().parent / "base" / "dust_base.png"
 SCALE = 0.6
 
 # 哪些金属有尘：与 ModMaterials 里开了 grit(true) 的保持一致
-GRITS = {"neptunium", "plutonium"}
+GRITS = {"platinum", "palladium", "neptunium", "plutonium"}
 
 RESOURCE_ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/inspiration/textures"
 ITEM_DIR = RESOURCE_ROOT / "item"

@@ -1,0 +1,32 @@
+{
+  "temperature": 0.5,
+  "downfall": 0.0,
+  "has_precipitation": false,
+  "effects": {
+    "fog_color": 1449770,
+    "sky_color": 790296,
+    "water_color": 3239297,
+    "water_fog_color": 724012,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": { "air": ["inspiration:spherical_cavities"] },
+  "features": [
+    [], [], [], [], [], [],
+    [
+      "inspiration:abyss_copper_ore",
+      "inspiration:abyss_nickel_ore",
+      "inspiration:abyss_diamond_ore",
+      "inspiration:abyss_mithril_ore",
+      "inspiration:abyss_memory_crystal_ore"
+    ],
+    [], [],
+    ["inspiration:abyss_trees", "inspiration:hanging_light_vines"]
+  ]
+}

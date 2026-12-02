@@ -1,6 +1,9 @@
 // 文件：ModZhCnLangProvider.java
 package com.starcrosser.inspiration.datagen;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+import com.starcrosser.inspiration.abyss.ore.AbyssOres;
+
 import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.block.ModBlocks;
 import com.starcrosser.inspiration.fluid.ModFluids;
@@ -21,6 +24,22 @@ public class ModZhCnLangProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        add("block.inspiration.abyss_log", "深渊原木");
+        add("block.inspiration.abyss_planks", "深渊木板");
+        add("block.inspiration.abyss_leaves", "深渊树叶");
+        add("block.inspiration.abyss_sapling", "深渊树苗");
+        add("block.inspiration.hanging_light_vines", "垂光藤");
+        add("block.inspiration.hanging_light_vines_plant", "垂光藤茎");
+
+        AbyssOres.addTranslations(this, true);
+        add(AbyssContent.ABYSSAL_STONE.get(), "邃渊石");
+        add(AbyssContent.ABYSSAL_COBBLESTONE.get(), "邃渊原石");
+        add(AbyssContent.HARDENED_BEDROCK.get(), "硬化基岩");
+        add(AbyssContent.TELEPORT_STONE.get(), "深渊传送石");
+        add("biome.inspiration.abyss", "深渊");
+        add("dimension.inspiration.abyss", "深渊");
+        add("message.inspiration.abyss_no_landing", "目的地附近没有安全落脚点，传送失败。");
+        add("tooltip.inspiration.abyss_teleport_stone", "在当前位置前往深渊。在深渊使用可返回主世界。");
         // 物品
         add(ModItems.INSPIRATION.get(), "灵感");
         add(ModItems.COOKED_INSPIRATION.get(), "烤灵感");
@@ -45,7 +64,6 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.EXP_PICKAXE.get(), "灵感之镐");
         add(ModItems.UNSTABLE_CORE.get(), "§7不稳核心");
         add(ModItems.UNSTABLE_SMITHING_TEMPLATE.get(), "§7不稳锻造模板");
-        add(ModItems.WORLD_BREAKER.get(), "§9破§a界§4者§5XX");
         add(ModItems.EPHEMERAL_MATERIAL.get(), "§5无恒物质");
         add(ModItems.SOD.get(), "草皮");
         add(ModItems.EXP_HOE.get(), "灵感之锄");
@@ -324,7 +342,6 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("jei.inspiration.injection.role_base", "基底物质");
         add("jei.inspiration.injection.tier", "需求等级 %s 级");
         add("jei.inspiration.planetary_alloy_block.base", "放在物质束缚器正下方，可进行三级及以下的注入。");
-        add("jei.inspiration.fusion.base_cost", "配方基准：%1$s 刻，%2$s FE/刻");
         add("jei.inspiration.lattice_bath", "晶格浸泡");
         add("jei.inspiration.lattice_bath.hint", "将谐振思维晶格扔进这种流体中。流体可重复使用。");
         add("jei.inspiration.injection.min_energy", "最小能量 %s FE");

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "mithril_ingot",
+  "ingredient": [
+    {
+      "item": "inspiration:abyss_mithril_ore"
+    },
+    {
+      "item": "inspiration:raw_mithril"
+    }
+  ],
+  "result": {
+    "id": "inspiration:mithril_ingot"
+  }
+}

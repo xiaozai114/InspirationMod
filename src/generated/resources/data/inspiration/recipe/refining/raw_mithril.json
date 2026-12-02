@@ -1,0 +1,18 @@
+{
+  "type": "inspiration:refining",
+  "byproducts": [
+    {
+      "count": 1,
+      "id": "inspiration:palladium_grit"
+    }
+  ],
+  "duration": 200,
+  "energy_per_tick": 200,
+  "input": {
+    "item": "inspiration:raw_mithril"
+  },
+  "result": {
+    "count": 1,
+    "id": "inspiration:mithril_ingot"
+  }
+}

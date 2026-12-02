@@ -1,0 +1,10 @@
+{
+  "type": "inspiration:twisting",
+  "input": {
+    "item": "inspiration:abyss_memory_crystal_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "inspiration:memory_crystal"
+  }
+}

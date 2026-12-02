@@ -1,0 +1,15 @@
+{
+  "type": "inspiration:spherical_cavity",
+  "config": {
+    "probability": 0.0833333333,
+    "radius": {
+      "type": "minecraft:weighted_list",
+      "distribution": [
+        { "weight": 65, "data": { "type": "minecraft:uniform", "min_inclusive": 1, "max_inclusive": 24 } },
+        { "weight": 30, "data": { "type": "minecraft:uniform", "min_inclusive": 25, "max_inclusive": 56 } },
+        { "weight": 5, "data": { "type": "minecraft:uniform", "min_inclusive": 57, "max_inclusive": 95 } }
+      ]
+    },
+    "replaceable": "inspiration:abyssal_stone"
+  }
+}

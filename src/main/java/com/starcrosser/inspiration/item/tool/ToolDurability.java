@@ -40,11 +40,6 @@ public final class ToolDurability {
     public static final int HEAD_HUNTER_AXE = 1800;
     /** 死神镰刀：本质是锄类，一并给足。 */
     public static final int SCYTHE_OF_DEATH = 1800;
-    /**
-     * 世界粉碎者：能挖基岩的镐，按「几乎用不完」设计。
-     * 之前这里写的 999999 一直没生效（被下界合金品质的 2031 覆盖），现在才真正落地。
-     */
-    public static final int WORLD_BREAKER = 999_999;
 
     /* ---------------- 翡翠钢系列（基数 2500） ---------------- */
 

@@ -1,5 +1,7 @@
 package com.starcrosser.inspiration.datagen;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+
 import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.item.ModItems;
 import net.minecraft.tags.ItemTags;
@@ -20,6 +22,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        copy(AbyssContent.STONE_TAG, AbyssContent.STONE_ITEM_TAG);
+        copy(AbyssContent.COBBLE_TAG, AbyssContent.COBBLE_ITEM_TAG);
+        tag(net.neoforged.neoforge.common.Tags.Items.STONES).addTag(AbyssContent.STONE_ITEM_TAG);
+        tag(net.neoforged.neoforge.common.Tags.Items.COBBLESTONES).addTag(AbyssContent.COBBLE_ITEM_TAG);
         tag(ItemTags.SWORDS).add(ModItems.EPHEMERAL_ALLOY_SWORD.get());
         tag(ItemTags.PICKAXES).add(ModItems.EPHEMERAL_ALLOY_PICKAXE.get());
         tag(ItemTags.HEAD_ARMOR).add(ModItems.ENERGIZED_JADE_STEEL_HELMET.get());

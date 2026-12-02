@@ -1,6 +1,7 @@
 package com.starcrosser.inspiration.datagen.recipe;
 
 import com.starcrosser.inspiration.Inspiration;
+import com.starcrosser.inspiration.abyss.ore.AbyssOres;
 import com.starcrosser.inspiration.item.ModItems;
 import com.starcrosser.inspiration.machine.recipe.RefiningRecipe;
 import com.starcrosser.inspiration.material.ModMaterials;
@@ -23,6 +24,9 @@ import java.util.List;
  * 剩下的铀不够一整锭，主产物也给粒。
  */
 public final class RefiningRecipes {
+
+    private static final int ABYSS_ORE_DURATION = 200;
+    private static final int ABYSS_ORE_ENERGY_PER_TICK = 200;
 
     /** 核废料比粗矿难拆得多，单独给一份更重的耗时与耗电。 */
     private static final int NUCLEAR_DURATION = 400;
@@ -48,6 +52,14 @@ public final class RefiningRecipes {
                 new ItemStack(Items.COPPER_INGOT), List.of(new ItemStack(Items.GOLD_NUGGET)));
         refine(recipeOutput, "raw_gold", Ingredient.of(Items.RAW_GOLD),
                 new ItemStack(Items.GOLD_INGOT), List.of(new ItemStack(Items.IRON_NUGGET)));
+
+        // 深渊粗矿：每份产一个锭和一份贵金属尘。
+        refine(recipeOutput, "raw_nickel", Ingredient.of(AbyssOres.RAW_NICKEL.get()),
+                new ItemStack(ModMaterials.NICKEL.item().get()), List.of(new ItemStack(ModMaterials.PLATINUM.grit().get())),
+                ABYSS_ORE_DURATION, ABYSS_ORE_ENERGY_PER_TICK);
+        refine(recipeOutput, "raw_mithril", Ingredient.of(AbyssOres.RAW_MITHRIL.get()),
+                new ItemStack(AbyssOres.MITHRIL_INGOT.get()), List.of(new ItemStack(ModMaterials.PALLADIUM.grit().get())),
+                ABYSS_ORE_DURATION, ABYSS_ORE_ENERGY_PER_TICK);
 
         // ===== 本模组的两种盐：粗盐先精炼成盐，盐再精炼成锭 =====
 

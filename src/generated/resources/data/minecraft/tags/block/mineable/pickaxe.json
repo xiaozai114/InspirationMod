@@ -1,5 +1,12 @@
 {
   "values": [
+    "inspiration:abyssal_stone",
+    "inspiration:abyssal_cobblestone",
+    "inspiration:abyss_copper_ore",
+    "inspiration:abyss_nickel_ore",
+    "inspiration:abyss_diamond_ore",
+    "inspiration:abyss_mithril_ore",
+    "inspiration:abyss_memory_crystal_ore",
     "inspiration:tungsten_ore",
     "inspiration:frigid_ice",
     "inspiration:planetary_alloy_block",

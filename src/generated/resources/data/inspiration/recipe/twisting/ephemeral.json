@@ -1,0 +1,12 @@
+{
+  "type": "inspiration:twisting",
+  "duration": 600,
+  "energy_per_tick": 400,
+  "input": {
+    "item": "inspiration:ephemeral_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "inspiration:ephemeral_material"
+  }
+}

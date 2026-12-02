@@ -22,7 +22,7 @@ TEMPLATE = Path(__file__).resolve().parent / "base" / "nugget_base.png"
 
 # 哪些金属有粒：与 ModMaterials 里开了 nugget(true) 的保持一致（钙只有锭）
 NUGGETS = {
-    "nickel", "uranium", "thorium", "rubidium", "actinium", "neptunium", "plutonium",
+    "nickel", "platinum", "palladium", "uranium", "thorium", "rubidium", "actinium", "neptunium", "plutonium",
 }
 
 RESOURCE_ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/inspiration/textures"

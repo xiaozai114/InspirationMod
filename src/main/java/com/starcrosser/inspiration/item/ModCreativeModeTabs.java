@@ -1,5 +1,7 @@
 package com.starcrosser.inspiration.item;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+
 import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.multiblock.data.StructureSite;
 import com.starcrosser.inspiration.block.ModBlocks;
@@ -82,7 +84,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.EXP_HOE);
                         output.accept(ModItems.EXP_SHOVEL);
                         output.accept(ModItems.SCYTHE_OF_DEATH);
-                        output.accept(ModItems.WORLD_BREAKER);
                         // 翡翠钢系列五件工具
                         output.accept(ModItems.JADE_STEEL_SWORD);
                         output.accept(ModItems.JADE_STEEL_AXE);
@@ -145,6 +146,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModVoidEnergy.VOID_ENERGY_COLLECTOR);
                         output.accept(ModVoidEnergy.VOID_ENERGY_RELAY);
                         output.accept(ModVoidEnergy.CRACKED_BEDROCK);
+                        AbyssContent.addCreativeItems(output);
                         // 思维流体反应生成的四类方块
                         output.accept(ModBlocks.DILUTED_INSPIRATION_CRYSTAL);
                         output.accept(ModBlocks.CONCENTRATED_INSPIRATION_CRYSTAL);

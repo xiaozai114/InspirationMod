@@ -1,0 +1,10 @@
+{
+  "type": "inspiration:twisting",
+  "input": {
+    "item": "inspiration:abyss_nickel_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "inspiration:raw_nickel"
+  }
+}

@@ -47,7 +47,6 @@ public static final Tier MY_TIER = new SimpleTier(
   所以钻石档与下界合金档在掉落判定上等价；铁档的标签则包含钻石级方块。
 - **`Item.Properties#durability` 对 `TieredItem` 无效**：`TieredItem` 构造里会
   `properties.durability(tier.getUses())` 覆盖调用方写的值。改耐久只能改品质的 `uses`。
-  项目里 `exp_sword` 写 899 实际是 250、`world_breaker` 写 999999 实际是 2031，都是这个原因。
 
 ## 2. 新增一件工具
 

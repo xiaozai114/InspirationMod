@@ -29,8 +29,8 @@ public static final InspirationMaterial CESIUM = InspirationMaterial.create("ces
 | 开关 | 生成 | 现状 |
 | --- | --- | --- |
 | `block(boolean)` | `<base>_block` + 方块物品 | 有块的材料开 |
-| `nugget(boolean)` | `<base>_nugget`（粒） | 开：原料精炼机那期起的 7 种精炼金属 |
-| `grit(boolean)` | `<base>_grit`（尘） | 开：只有镎与钚（核废料的副产物，比粒更细一档） |
+| `nugget(boolean)` | `<base>_nugget`（粒） | 用于能拆成粒的精炼金属 |
+| `grit(boolean)` | `<base>_grit`（尘） | 铂、钯、镎和钚 |
 | `molten(boolean)` | `molten_<base>` 熔融流体 | 关：尚未纳入材料声明，打开会抛异常 |
 
 关着的开关不产生任何东西，所以「加材料」和「加内容」是两件可以分开提交的事。
@@ -93,9 +93,9 @@ tooltip 走 `tooltip.inspiration.radiation.period`（「每 %2$s 秒释放 %1$s 
 
 ## 精炼金属
 
-`ModMaterials` 末尾那一组（钙 / 镍 / 铀 / 钍 / 铷 / 锕 / 镎 / 钚）全部由**原料精炼机**产出：
-主产物是锭，副产物是粒（镎、钚是尘）。钙锭例外 —— 它是钙粉高炉烧出来的，
-用来合成原料精炼机本身（幽匿合金已经被结构模拟机占用了）。
+原料精炼机处理粗铁时产镍粒，处理粗镍时产镍锭和铂尘，处理粗秘银时产秘银锭和钯尘。
+每份深渊粗矿的基础耗时为 200 刻，每刻消耗 200 FE。铂、钯和核废料回收所得的镎、钚沿用相同的换算比例，9 尘合 1 粒，9 粒合 1 锭，各形态可反向拆分。
+钙粉可在高炉中烧成钙锭，用于制作原料精炼机。
 
 ## 已知事项
 

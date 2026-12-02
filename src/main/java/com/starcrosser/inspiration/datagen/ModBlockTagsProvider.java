@@ -1,5 +1,8 @@
 package com.starcrosser.inspiration.datagen;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+import com.starcrosser.inspiration.abyss.ore.AbyssOres;
+
 import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.block.ModBlocks;
 import com.starcrosser.inspiration.voidenergy.ModVoidEnergy;
@@ -25,6 +28,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(AbyssContent.STONE_TAG).add(AbyssContent.ABYSSAL_STONE.get());
+        tag(AbyssContent.COBBLE_TAG).add(AbyssContent.ABYSSAL_COBBLESTONE.get());
+        tag(net.neoforged.neoforge.common.Tags.Blocks.STONES).addTag(AbyssContent.STONE_TAG);
+        tag(net.neoforged.neoforge.common.Tags.Blocks.COBBLESTONES).addTag(AbyssContent.COBBLE_TAG);
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(AbyssContent.ABYSSAL_STONE.get(), AbyssContent.ABYSSAL_COBBLESTONE.get()).add(AbyssOres.oreBlocks());
+        tag(BlockTags.NEEDS_IRON_TOOL).add(AbyssContent.ABYSSAL_STONE.get(), AbyssContent.ABYSSAL_COBBLESTONE.get()).add(AbyssOres.oreBlocks());
         // 镐子可挖掘
         // 同一个 tag 反复 tag(...) 拿到的是同一个收集器，这里存成局部变量好往里续机器清单
         var pickaxeTag = tag(BlockTags.MINEABLE_WITH_PICKAXE);

@@ -140,8 +140,8 @@ public class InspirationJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModMachines.MATTER_FUSION_MACHINE, ModJeiRecipeTypes.FUSION);
-        // 强能机型能做全部融合配方，三材料的那几条只有它能执行
         registration.addRecipeCatalyst(ModMachines.ENERGIZED_MATTER_FUSION_MACHINE, ModJeiRecipeTypes.FUSION);
+        registration.addRecipeCatalyst(ModMachines.HIGH_ENERGY_MATTER_FUSION_MACHINE, ModJeiRecipeTypes.FUSION);
         registration.addRecipeCatalyst(ModMachines.MATTER_RESHAPER, ModJeiRecipeTypes.RESHAPING);
         // 物质重塑机同样能执行全部右键转化配方
         registration.addRecipeCatalyst(ModMachines.MATTER_RESHAPER, ModJeiRecipeTypes.RIGHT_CLICK_BLOCK);

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "nickel_ingot",
+  "ingredient": [
+    {
+      "item": "inspiration:abyss_nickel_ore"
+    },
+    {
+      "item": "inspiration:raw_nickel"
+    }
+  ],
+  "result": {
+    "id": "inspiration:nickel_ingot"
+  }
+}

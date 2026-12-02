@@ -185,17 +185,10 @@ public final class ModMaterials {
             .block(true)
             .register();
 
-    /** 极限合金：名字带颜色代码，是最早加进来的合金之一。 */
-    public static final InspirationMaterial EXTREME_ALLOY = InspirationMaterial.create("extreme_alloy")
-            .name("极限合金", "Extreme Alloy")
-            .itemId("extreme_alloy")
-            .itemName("§9极限§4合金", "§9Extreme §4Alloy")
-            .register();
-
     /* ==================== 精炼金属（原料精炼机的产物） ==================== */
     //
     // 这一组都由原料精炼机产出：主产物是锭，副产物是粒（9 粒 = 1 锭），
-    // 镎与钚更细，副产物是尘（9 尘 = 1 粒、81 尘 = 1 锭）。
+    // 尘类副产物可以逐级压合（9 尘 = 1 粒、81 尘 = 1 锭）。
     // 辐射值写在材料上（锭的量级），粒与尘的周期由 InspirationMaterial 自动派生，
     // 因此这里只写「铀 2」一个数，粒尘不用管。
 
@@ -204,10 +197,24 @@ public final class ModMaterials {
             .name("钙", "Calcium")
             .register();
 
-    /** 镍：粗铁的副产物，只有粒是配方直接产出的（锭靠 9 粒合成）。 */
+    /** 镍：精炼粗铁回收镍粒，精炼粗镍得到镍锭。 */
     public static final InspirationMaterial NICKEL = InspirationMaterial.create("nickel")
             .name("镍", "Nickel")
             .nugget(true)
+            .register();
+
+    /** 粗镍精炼的副产物为铂尘。 */
+    public static final InspirationMaterial PLATINUM = InspirationMaterial.create("platinum")
+            .name("铂", "Platinum")
+            .nugget(true)
+            .grit(true)
+            .register();
+
+    /** 粗秘银精炼的副产物为钯尘。 */
+    public static final InspirationMaterial PALLADIUM = InspirationMaterial.create("palladium")
+            .name("钯", "Palladium")
+            .nugget(true)
+            .grit(true)
             .register();
 
     /** 铀：粗钫盐与铯盐的副产物，辐射 2。 */

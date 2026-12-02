@@ -1,6 +1,9 @@
 // 文件：ModEnUsLangProvider.java
 package com.starcrosser.inspiration.datagen;
 
+import com.starcrosser.inspiration.abyss.AbyssContent;
+import com.starcrosser.inspiration.abyss.ore.AbyssOres;
+
 import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.block.ModBlocks;
 import com.starcrosser.inspiration.injection.ModInjection;
@@ -20,6 +23,22 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        add("block.inspiration.abyss_log", "Abyss Log");
+        add("block.inspiration.abyss_planks", "Abyss Planks");
+        add("block.inspiration.abyss_leaves", "Abyss Leaves");
+        add("block.inspiration.abyss_sapling", "Abyss Sapling");
+        add("block.inspiration.hanging_light_vines", "Hanging Light Vines");
+        add("block.inspiration.hanging_light_vines_plant", "Hanging Light Vine Stem");
+
+        AbyssOres.addTranslations(this, false);
+        add(AbyssContent.ABYSSAL_STONE.get(), "Abyssal Stone");
+        add(AbyssContent.ABYSSAL_COBBLESTONE.get(), "Abyssal Cobblestone");
+        add(AbyssContent.HARDENED_BEDROCK.get(), "Hardened Bedrock");
+        add(AbyssContent.TELEPORT_STONE.get(), "Abyss Teleport Stone");
+        add("biome.inspiration.abyss", "Abyss");
+        add("dimension.inspiration.abyss", "Abyss");
+        add("message.inspiration.abyss_no_landing", "No safe landing nearby. Teleport cancelled.");
+        add("tooltip.inspiration.abyss_teleport_stone", "Travel to the Abyss at your coordinates. Use in the Abyss to return to the Overworld.");
         // 物品
         add(ModItems.INSPIRATION.get(), "inspiration");
         add(ModItems.COOKED_INSPIRATION.get(), "cooked inspiration");
@@ -44,7 +63,6 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.EXP_PICKAXE.get(), "Inspiration Pickaxe");
         add(ModItems.UNSTABLE_CORE.get(), "§7Unstable Core");
         add(ModItems.UNSTABLE_SMITHING_TEMPLATE.get(), "§7Unstable Smithing Template");
-        add(ModItems.WORLD_BREAKER.get(), "§9WORLD§4BREAKER§5XX");
         add(ModItems.EPHEMERAL_MATERIAL.get(), "§5Ephemeral Material");
         add(ModItems.SOD.get(), "Sod");
         add(ModItems.EXP_HOE.get(), "Inspiration Hoe");
@@ -318,7 +336,6 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("jei.inspiration.injection.role_base", "Base material");
         add("jei.inspiration.injection.tier", "Tier %s");
         add("jei.inspiration.planetary_alloy_block.base", "Place directly beneath a Matter Binder to enable injection recipes up to tier 3.");
-        add("jei.inspiration.fusion.base_cost", "Base recipe: %1$s ticks, %2$s FE/t");
         add("jei.inspiration.lattice_bath", "Lattice Immersion");
         add("jei.inspiration.lattice_bath.hint", "Drop the resonant mind lattice into this fluid. The fluid can be reused.");
         add("jei.inspiration.injection.min_energy", "Min energy: %s FE");

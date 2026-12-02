@@ -138,17 +138,6 @@ public final class CraftingRecipes {
                 .unlockedBy(getHasName(ModMaterials.LAPIS.item().get()), has(ModMaterials.LAPIS.item().get()))
                 .save(recipeOutput);
 
-        // 极限合金（默认 ID "extreme_alloy"）
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModMaterials.EXTREME_ALLOY.item().get())
-                .pattern("###")
-                .pattern("#YZ")
-                .pattern("ZZZ")
-                .define('#', ModMaterials.REDSTONE.block().get())
-                .define('Y', ModItems.INSPIRATION.get())
-                .define('Z', ModMaterials.LAPIS.block().get())
-                .unlockedBy(getHasName(ModMaterials.REDSTONE.block().get()), has(ModMaterials.REDSTONE.block().get()))
-                .save(recipeOutput);
-
         // 空信标（默认 ID "empty_beacon"）
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EMPTY_BEACON.get())
                 .group("empty_beacon")
