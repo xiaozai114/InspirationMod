@@ -6,10 +6,13 @@ import com.starcrosser.inspiration.client.renderer.MatterBinderRenderer;
 import com.starcrosser.inspiration.client.renderer.VoidClusterRenderer;
 import com.starcrosser.inspiration.entity.ModEntities;
 import com.starcrosser.inspiration.guide.ModGuideMenus;
+import com.starcrosser.inspiration.fluid.ModFluids;
 import com.starcrosser.inspiration.injection.ModInjection;
 import com.starcrosser.inspiration.injection.blockentity.MatterBinderTile;
 import com.starcrosser.inspiration.item.ModItems;
 import com.starcrosser.inspiration.voidenergy.ModVoidEnergy;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.TntRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
@@ -53,6 +56,10 @@ public class ClientModEvents {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.Fluids.SUPERCOOLED_WATER.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.Fluids.FLOWING_SUPERCOOLED_WATER.get(), RenderType.translucent());
+        });
         // 举盾时换成另一套 display 变换（就是原版盾牌那套「举到身前」的姿态）。
         // 原版把 blocking 属性注册在 Items.SHIELD 上，自定义盾牌要自己来一份。
         event.enqueueWork(() -> ItemProperties.register(

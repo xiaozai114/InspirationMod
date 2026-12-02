@@ -28,6 +28,16 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.INSPIRRY.get(), "inspirry");
         add(ModItems.COKE.get(), "coke");
         add(ModItems.EXP_SWORD.get(), "Inspiration Sword");
+        add(ModItems.EPHEMERAL_ALLOY_SWORD.get(), "Ephemeral Alloy Sword");
+        add(ModItems.EPHEMERAL_ALLOY_PICKAXE.get(), "Ephemeral Alloy Pickaxe");
+        add(ModItems.EPHEMERAL_ALLOY_UPGRADE_TEMPLATE.get(), "Ephemeral Alloy Upgrade Template");
+        add("upgrade.inspiration.ephemeral_alloy_upgrade", "Ephemeral Alloy Upgrade");
+        add("item.inspiration.ephemeral_alloy_upgrade.applies_to", "Inspiration Sword or Pickaxe");
+        add("item.inspiration.ephemeral_alloy_upgrade.ingredients", "Ephemeral Alloy");
+        add("item.inspiration.ephemeral_alloy_upgrade.base_slot_description", "Place an Inspiration Sword or Pickaxe here");
+        add("item.inspiration.ephemeral_alloy_upgrade.additions_slot_description", "Place Ephemeral Alloy here");
+        add("tooltip.inspiration.ephemeral_alloy_sword.magic", "Direct hits deal extra magic damage equal to %s%% of the target's maximum health.");
+        add("tooltip.inspiration.ephemeral_alloy_pickaxe.speed", "Mines blocks that a diamond pickaxe can harvest at ×%s speed.");
         add(ModItems.STORM_SWORD.get(), "Storm Sword");
         add(ModItems.STICKY_AXE.get(), "Inspiration Axe");
         add(ModItems.HEAD_HUNTER_AXE.get(), "Head Hunter");
@@ -157,6 +167,16 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("item.inspiration.overworld_data", "Overworld Data");
         add("item.inspiration.void_alloy", "Void Alloy");
         add(ModItems.RESONANT_MIND_LATTICE.get(), "Resonant Mind Lattice");
+        add(ModItems.FIRE_BATHED_MIND_LATTICE.get(), "Fire-Bathed Mind Lattice");
+        add(ModItems.ICE_BATHED_MIND_LATTICE.get(), "Ice-Bathed Mind Lattice");
+        add(ModItems.PLANETARY_ALLOY_BILLET.get(), "Planetary Alloy Billet");
+        add(ModBlocks.FRIGID_ICE.get(), "Frigid Ice");
+        add("fluid_type.inspiration.supercooled_water", "Supercooled Water");
+        add(ModBlocks.SUPERCOOLED_WATER.get(), "Supercooled Water");
+        add(ModItems.SUPERCOOLED_WATER_BUCKET.get(), "Supercooled Water Bucket");
+        add("fluid_type.inspiration.molten_planetary_alloy", "Molten Planetary Alloy");
+        add(ModBlocks.MOLTEN_PLANETARY_ALLOY.get(), "Molten Planetary Alloy");
+        add(ModItems.MOLTEN_PLANETARY_ALLOY_BUCKET.get(), "Molten Planetary Alloy Bucket");
         add(ModItems.RESONANT_INSPIRATION.get(), "Resonant Inspiration");
         add(ModItems.RESONANT_END_ALLOY.get(), "Resonant End Alloy");
         add(ModItems.QUANTUM_INGOT.get(), "Quantum Ingot");
@@ -279,6 +299,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("jei.inspiration.machine.duration", "Time: %s ticks");
         add("jei.inspiration.machine.energy_per_tick", "Energy: %s FE/t");
         add("jei.inspiration.fluid_extracting", "Fluid Extracting");
+        add("tooltip.inspiration.machine.cooler", "Recipe: Cooling\nSpeed ×1, 1 mB/t inspiration charge, 8 B per process tank.");
+        add("tooltip.inspiration.machine.energized_cooler", "Recipe: Cooling\nSpeed ×2, 2 mB/t inspiration charge, 16 B per process tank.");
+        add("tooltip.inspiration.machine.high_energy_cooler", "Recipe: Cooling\nSpeed ×4, 4 mB/t inspiration charge, 32 B per process tank.");
         add("jei.inspiration.fluid_extracting.output", "Output: %s mB");
         add("jei.inspiration.refining", "Raw Refining");
         add("jei.inspiration.refining.byproduct", "Byproduct");
@@ -294,6 +317,10 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("jei.inspiration.injection.role_inject", "Injected material");
         add("jei.inspiration.injection.role_base", "Base material");
         add("jei.inspiration.injection.tier", "Tier %s");
+        add("jei.inspiration.planetary_alloy_block.base", "Place directly beneath a Matter Binder to enable injection recipes up to tier 3.");
+        add("jei.inspiration.fusion.base_cost", "Base recipe: %1$s ticks, %2$s FE/t");
+        add("jei.inspiration.lattice_bath", "Lattice Immersion");
+        add("jei.inspiration.lattice_bath.hint", "Drop the resonant mind lattice into this fluid. The fluid can be reused.");
         add("jei.inspiration.injection.min_energy", "Min energy: %s FE");
         add("jei.inspiration.injection.max_energy", "Max energy: %s FE");
 

@@ -1,0 +1,13 @@
+{
+  "type": "inspiration:fusion",
+  "first_input": {
+    "item": "minecraft:packed_ice"
+  },
+  "result": {
+    "count": 1,
+    "id": "inspiration:cold_steel_ingot"
+  },
+  "second_input": {
+    "item": "minecraft:iron_ingot"
+  }
+}

@@ -48,6 +48,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.EMPOWERED_TNT.get());
 
         dropSelf(ModBlocks.TUNGSTEN_ORE.get());
+        dropSelf(ModBlocks.FRIGID_ICE.get());
         dropOther(ModBlocks.EPHEMERAL_ORE.get(), ModItems.EPHEMERAL_MATERIAL.get());
         dropOther(ModBlocks.CESIUM_SALT_ORE.get(), ModItems.RAW_CESIUM_SALT.get());
         dropOther(ModBlocks.FRANCIUM_SALT_ORE.get(), ModItems.RAW_FRANCIUM_SALT.get());

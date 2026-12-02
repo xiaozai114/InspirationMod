@@ -1,0 +1,15 @@
+{
+  "type": "inspiration:fusion",
+  "duration": 400,
+  "energy_per_tick": 80,
+  "first_input": {
+    "item": "inspiration:cold_steel_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "inspiration:blue_steel_ingot"
+  },
+  "second_input": {
+    "item": "minecraft:blue_ice"
+  }
+}

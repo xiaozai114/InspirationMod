@@ -1,0 +1,12 @@
+{
+  "type": "inspiration:fluid_extracting",
+  "duration": 24000,
+  "energy_per_tick": 1500,
+  "input": {
+    "item": "inspiration:frigid_ice"
+  },
+  "result": {
+    "amount": 1000,
+    "id": "inspiration:supercooled_water"
+  }
+}

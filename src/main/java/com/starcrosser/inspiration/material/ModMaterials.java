@@ -54,6 +54,19 @@ public final class ModMaterials {
             .block(true)
             .register();
 
+    public static final InspirationMaterial COLD_STEEL = InspirationMaterial.create("cold_steel")
+            .name("冷钢", "Cold Steel")
+            .register();
+
+    public static final InspirationMaterial BLUE_STEEL = InspirationMaterial.create("blue_steel")
+            .name("蓝钢", "Blue Steel")
+            .register();
+
+    public static final InspirationMaterial ENERGIZED_BLUE_STEEL = InspirationMaterial.create("energized_blue_steel")
+            .name("注能蓝钢", "Energized Blue Steel")
+            .rarity(Rarity.UNCOMMON)
+            .register();
+
     /** 翡翠钢锭：翡翠钢系列工具的材料，没有方块形态。 */
     public static final InspirationMaterial JADE_STEEL = InspirationMaterial.create("jade_steel")
             .name("翡翠钢", "Jade Steel")
@@ -159,6 +172,16 @@ public final class ModMaterials {
             .rarity(Rarity.RARE)
             .hardness(4.0F, 12.0F)
             .blockTweak(p -> p.mapColor(MapColor.COLOR_CYAN).sound(SoundType.SCULK))
+            .block(true)
+            .register();
+
+    public static final InspirationMaterial PLANETARY_ALLOY = InspirationMaterial.create("planetary_alloy")
+            .name("行星合金", "Planetary Alloy")
+            .itemId("planetary_alloy")
+            .itemName("行星合金", "Planetary Alloy")
+            .rarity(Rarity.EPIC)
+            .hardness(5.0F, 12.0F)
+            .blockTweak(p -> p.mapColor(MapColor.COLOR_BLUE).sound(SoundType.METAL))
             .block(true)
             .register();
 

@@ -156,6 +156,8 @@ dependencies {
     localRuntime "maven.modrinth:powah:6.2.10-neoforge"
     localRuntime "maven.modrinth:guideme:21.1.22"
     localRuntime "maven.modrinth:cloth-config:izKINKFg" // 15.0.140, NeoForge variant
+    // Construction Wands Revived 4.2.2 for NeoForge 1.21.1, for building in development worlds.
+    localRuntime "maven.modrinth:construction-wands-revived:wYnj2tM3"
 }
 
 // kotlin-stdlib（MBD2 / LDLib2 的传递依赖）会要求 org.jetbrains:annotations:13.0。

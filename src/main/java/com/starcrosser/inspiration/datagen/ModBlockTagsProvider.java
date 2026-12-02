@@ -28,7 +28,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         // 镐子可挖掘
         // 同一个 tag 反复 tag(...) 拿到的是同一个收集器，这里存成局部变量好往里续机器清单
         var pickaxeTag = tag(BlockTags.MINEABLE_WITH_PICKAXE);
-        pickaxeTag.add(ModBlocks.TUNGSTEN_ORE.get());
+        pickaxeTag.add(ModBlocks.TUNGSTEN_ORE.get(), ModBlocks.FRIGID_ICE.get(), ModMaterials.PLANETARY_ALLOY.block().get());
         // 铯盐块/铯块
         pickaxeTag
                 .add(ModBlocks.CESIUM_SALT_BLOCK.get())
@@ -78,11 +78,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModInjection.INJECTION_GUN.getBlock());
 
         // 注入等级：底座方块决定这套结构能执行的配方等级上限。
-        // 1 级 = 玄武岩合金块，2 级 = 幽匿合金块；将来再加底座只需续写 tag(injection_tier_N)。
+        // 1 级 = 玄武岩合金块，2 级 = 幽匿合金块，3 级 = 行星合金块。
         tag(InjectionTiers.tag(1))
                 .add(ModMaterials.BASALT_ALLOY.block().get());
         tag(InjectionTiers.tag(2))
                 .add(ModMaterials.SCULK_ALLOY.block().get());
+        tag(InjectionTiers.tag(3))
+                .add(ModMaterials.PLANETARY_ALLOY.block().get());
 
         // 挖掘等级：石镐及以上
         tag(BlockTags.NEEDS_STONE_TOOL)
@@ -111,6 +113,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         // 挖掘等级：钻石镐及以上
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .add(ModMaterials.PLANETARY_ALLOY.block().get())
                 .add(ModBlocks.EPHEMERAL_ORE.get());
     }
 }

@@ -68,6 +68,12 @@ public class ModItems {
     public static final DeferredItem<Item> EXP_SWORD=
             ITEMS.register("exp_sword", () ->new ExperienceSword(ModToolTiers.withDurability(Tiers.IRON, ToolDurability.EXP_SWORD), 3, -2.2F, 5,
                     new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> EPHEMERAL_ALLOY_SWORD = ITEMS.register("ephemeral_alloy_sword",
+            () -> new EphemeralAlloySword(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> EPHEMERAL_ALLOY_PICKAXE = ITEMS.register("ephemeral_alloy_pickaxe",
+            () -> new EphemeralAlloyPickaxe(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> EPHEMERAL_ALLOY_UPGRADE_TEMPLATE = ITEMS.register(
+            "ephemeral_alloy_upgrade_template", JadeSteelUpgradeTemplate::createEphemeral);
     public static final DeferredItem<Item> STORM_SWORD=
             ITEMS.register("storm_sword",()->new StormSword(ModToolTiers.withDurability(Tiers.DIAMOND, ToolDurability.STORM_SWORD), 4, -2.2F, 5, 60,
                     new Item.Properties().rarity(Rarity.EPIC)));
@@ -315,6 +321,13 @@ public class ModItems {
 
     /* ===================== 缸中之脑产线 ===================== */
 
+    public static final DeferredItem<BucketItem> SUPERCOOLED_WATER_BUCKET = ITEMS.register("supercooled_water_bucket",
+            () -> new BucketItem(ModFluids.Fluids.SUPERCOOLED_WATER.get(),
+                    new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final DeferredItem<BucketItem> MOLTEN_PLANETARY_ALLOY_BUCKET = ITEMS.register("molten_planetary_alloy_bucket",
+            () -> new BucketItem(ModFluids.Fluids.MOLTEN_PLANETARY_ALLOY.get(),
+                    new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).rarity(Rarity.EPIC)));
+
     public static final DeferredItem<BucketItem> VOID_FLUID_BUCKET = ITEMS.register("void_fluid_bucket",
             () -> new BucketItem(ModFluids.Fluids.VOID_FLUID.get(),
                     new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
@@ -390,7 +403,13 @@ public class ModItems {
             ITEMS.register("resonant_inspiration", () -> new InspirationChargeItem(new Item.Properties().rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> RESONANT_MIND_LATTICE =
-            ITEMS.register("resonant_mind_lattice", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+            ITEMS.register("resonant_mind_lattice", () -> new ResonantMindLatticeItem(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    public static final DeferredItem<Item> FIRE_BATHED_MIND_LATTICE = ITEMS.register("fire_bathed_mind_lattice",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    public static final DeferredItem<Item> ICE_BATHED_MIND_LATTICE = ITEMS.register("ice_bathed_mind_lattice",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> PLANETARY_ALLOY_BILLET = ITEMS.register("planetary_alloy_billet",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     public static final DeferredItem<EnergizedJadeSteelArmorItem> ENERGIZED_JADE_STEEL_HELMET =
             ITEMS.register("energized_jade_steel_helmet", () -> new EnergizedJadeSteelArmorItem(ArmorItem.Type.HELMET));

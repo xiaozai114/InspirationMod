@@ -1,0 +1,13 @@
+{
+  "type": "inspiration:cooling",
+  "duration": 200,
+  "energy_per_tick": 40,
+  "item_input": {
+    "count": 1,
+    "item": "minecraft:ice"
+  },
+  "item_output": {
+    "count": 1,
+    "id": "minecraft:packed_ice"
+  }
+}

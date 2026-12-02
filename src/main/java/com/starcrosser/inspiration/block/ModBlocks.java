@@ -81,6 +81,14 @@ public class ModBlocks {
     public static final DeferredBlock<ReinforcedTNTBlock> INTENSIFIED_TNT =
             registerBlocks("intensified_tnt",()->new ReinforcedTNTBlock(BlockBehaviour.Properties.of().strength(0.0F,0.0F)
                     ));
+    public static final DeferredBlock<Block> FRIGID_ICE = registerBlocks("frigid_ice",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BLUE_ICE).requiresCorrectToolForDrops()));
+    public static final DeferredBlock<LiquidBlock> SUPERCOOLED_WATER = registerBlockOnly("supercooled_water",
+            () -> new LiquidBlock(ModFluids.Fluids.SUPERCOOLED_WATER.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+                    .mapColor(MapColor.ICE).noLootTable()));
+    public static final DeferredBlock<LiquidBlock> MOLTEN_PLANETARY_ALLOY = registerBlockOnly("molten_planetary_alloy",
+            () -> new LiquidBlock(ModFluids.Fluids.MOLTEN_PLANETARY_ALLOY.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA)
+                    .mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 12).noLootTable()));
     public static final DeferredBlock<LiquidBlock> VOID_FLUID = registerBlockOnly(
             "void_fluid", () -> new LiquidBlock(ModFluids.Fluids.VOID_FLUID.get(),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)

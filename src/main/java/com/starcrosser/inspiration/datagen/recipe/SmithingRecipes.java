@@ -71,6 +71,12 @@ public final class SmithingRecipes {
         // ========== 翡翠钢升级：模板 + 灵感工具 + 翡翠钢锭 ==========
         buildJadeSteelUpgrades(recipeOutput);
         buildEnergizedJadeSteelUpgrades(recipeOutput);
+        smithingUpgrade(recipeOutput, ModItems.EPHEMERAL_ALLOY_UPGRADE_TEMPLATE.get(),
+                ModMaterials.EPHEMERAL_ALLOY.item().get(), "ephemeral_alloy_sword",
+                ModItems.EXP_SWORD.get(), ModItems.EPHEMERAL_ALLOY_SWORD.get(), RecipeCategory.COMBAT);
+        smithingUpgrade(recipeOutput, ModItems.EPHEMERAL_ALLOY_UPGRADE_TEMPLATE.get(),
+                ModMaterials.EPHEMERAL_ALLOY.item().get(), "ephemeral_alloy_pickaxe",
+                ModItems.EXP_PICKAXE.get(), ModItems.EPHEMERAL_ALLOY_PICKAXE.get(), RecipeCategory.TOOLS);
         smithingUpgrade(recipeOutput, ModItems.ENERGIZED_JADE_STEEL_UPGRADE_TEMPLATE.get(),
                 ModMaterials.ENERGIZED_JADE_STEEL.item().get(), "energized_jade_steel_helmet",
                 Items.NETHERITE_HELMET, ModItems.ENERGIZED_JADE_STEEL_HELMET.get(), RecipeCategory.COMBAT);

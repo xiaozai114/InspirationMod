@@ -1,6 +1,8 @@
 {
   "values": [
     "inspiration:tungsten_ore",
+    "inspiration:frigid_ice",
+    "inspiration:planetary_alloy_block",
     "inspiration:cesium_salt_block",
     "inspiration:cesium_block",
     "inspiration:lignite_block",
@@ -24,6 +26,9 @@
     "inspiration:high_energy_mineral_twister",
     "inspiration:high_energy_inspiration_assembler",
     "inspiration:high_energy_matter_reshaper",
+    "inspiration:cooler",
+    "inspiration:energized_cooler",
+    "inspiration:high_energy_cooler",
     "inspiration:fluid_extractor",
     "inspiration:raw_refiner",
     "inspiration:culture_tank",

@@ -1,0 +1,12 @@
+{
+  "type": "inspiration:fluid_extracting",
+  "duration": 96000,
+  "energy_per_tick": 2000,
+  "input": {
+    "item": "inspiration:planetary_alloy_billet"
+  },
+  "result": {
+    "amount": 144,
+    "id": "inspiration:molten_planetary_alloy"
+  }
+}

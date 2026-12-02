@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_planetary_alloy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "inspiration:planetary_alloy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "inspiration:planetary_alloy_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_planetary_alloy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "inspiration:planetary_alloy_block"
+    ]
+  }
+}

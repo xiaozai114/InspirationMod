@@ -16,11 +16,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code inspiration:injection_tier_<n>} 方块标签。玄武岩合金块属于 1 级标签，
  * 将来加入更高阶的底座时，只需把它写进对应编号的标签，代码不用改。
  * <p>
- * 现有底座：1 级 = 玄武岩合金块，2 级 = 幽匿合金块。
+ * 现有底座：1 级 = 玄武岩合金块，2 级 = 幽匿合金块，3 级 = 行星合金块。
  */
 public final class InjectionTiers {
 
-    /** 预留的最高等级。目前只有 1 级有内容，其余标签留空即可。 */
+    /** 预留的最高等级，未使用的等级可以留空。 */
     public static final int MAX_TIER = 8;
 
     /** 下标即等级，0 号位空缺不用（等级从 1 开始）。 */

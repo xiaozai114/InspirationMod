@@ -1,0 +1,17 @@
+{
+  "type": "inspiration:cooling",
+  "duration": 192000,
+  "energy_per_tick": 1000,
+  "fluid_input": {
+    "amount": 144,
+    "fluid": "inspiration:molten_planetary_alloy"
+  },
+  "item_input": {
+    "count": 1,
+    "item": "inspiration:ice_bathed_mind_lattice"
+  },
+  "item_output": {
+    "count": 1,
+    "id": "inspiration:planetary_alloy"
+  }
+}

@@ -1,5 +1,6 @@
 package com.starcrosser.inspiration.datagen.recipe;
 
+import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.material.InspirationMaterial;
 import com.starcrosser.inspiration.material.ModMaterials;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -26,16 +27,19 @@ public final class MaterialRecipes {
     }
 
     public static void build(RecipeOutput recipeOutput) {
+        Item alloy = ModMaterials.PLANETARY_ALLOY.item().get();
+        Item block = ModMaterials.PLANETARY_ALLOY.blockItem().get();
+        pack(alloy, block).save(recipeOutput);
+        unpack(recipeOutput, block, alloy, Inspiration.MODID + ":planetary_alloy_from_block");
+
         for (InspirationMaterial material : ModMaterials.ALL) {
             if (material.hasNugget()) {
-                pack(recipeOutput, material.nugget().get(), material.item().get(),
-                        material.itemId() + "_from_nuggets");
+                pack(material.nugget().get(), material.item().get()).save(recipeOutput, material.itemId() + "_from_nuggets");
                 unpack(recipeOutput, material.item().get(), material.nugget().get(),
                         material.nuggetId() + "_from_ingot");
             }
             if (material.hasGrit()) {
-                pack(recipeOutput, material.grit().get(), material.nugget().get(),
-                        material.nuggetId() + "_from_grits");
+                pack(material.grit().get(), material.nugget().get()).save(recipeOutput, material.nuggetId() + "_from_grits");
                 unpack(recipeOutput, material.nugget().get(), material.grit().get(),
                         material.gritId() + "_from_nugget");
             }
@@ -43,14 +47,13 @@ public final class MaterialRecipes {
     }
 
     /** 9 个小件压成 1 个大件（3×3 有序合成）。 */
-    private static void pack(RecipeOutput recipeOutput, Item small, Item big, String id) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, big)
+    private static ShapedRecipeBuilder pack(Item small, Item big) {
+        return ShapedRecipeBuilder.shaped(RecipeCategory.MISC, big)
                 .pattern("###")
                 .pattern("###")
                 .pattern("###")
                 .define('#', small)
-                .unlockedBy(getHasName(small), has(small))
-                .save(recipeOutput, id);
+                .unlockedBy(getHasName(small), has(small));
     }
 
     /** 1 个大件拆成 9 个小件（无序合成）。 */

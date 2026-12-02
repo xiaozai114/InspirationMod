@@ -51,6 +51,15 @@ public final class MachineBlockRecipes {
 
         // ===== 机器本体：全部走 machine(...) 的统一形状（见方法注释） =====
 
+        machine(recipeOutput, ModMachines.COOLER.getBlock(), Items.IRON_INGOT, ModMaterials.COLD_STEEL.item().get(),
+                ModItems.REINFORCED_CORE.get(), null, ModMaterials.COLD_STEEL.item().get());
+        machine(recipeOutput, ModMachines.ENERGIZED_COOLER.getBlock(), ModMaterials.ENERGIZED_JADE_STEEL.item().get(),
+                ModMaterials.BLUE_STEEL.item().get(), ModItems.POWERFUL_CORE.get(),
+                ModMachines.COOLER.getBlock(), ModMaterials.BLUE_STEEL.item().get());
+        machine(recipeOutput, ModMachines.HIGH_ENERGY_COOLER.getBlock(), ModMaterials.EPHEMERAL_ALLOY.item().get(),
+                ModMaterials.ENERGIZED_BLUE_STEEL.item().get(), ModItems.HIGH_ENERGY_CORE.get(),
+                ModMachines.ENERGIZED_COOLER.getBlock(), ModMaterials.ENERGIZED_BLUE_STEEL.item().get());
+
         // 物质融合器：主要材料铁锭 + 次要材料红石锭 + 强化核心
         machine(recipeOutput, ModMachines.MATTER_FUSION_MACHINE.getBlock(),
                 Items.IRON_INGOT, ModMaterials.REDSTONE.item().get(), ModItems.REINFORCED_CORE.get(),

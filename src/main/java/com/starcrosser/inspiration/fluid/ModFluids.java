@@ -2,6 +2,8 @@ package com.starcrosser.inspiration.fluid;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.sounds.SoundEvents;
+import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -39,6 +41,14 @@ public class ModFluids {
                 "molten_plasma",
                 () -> new MoltenPlasma.Source(MoltenPlasma.PROPERTIES)
         );
+        public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> SUPERCOOLED_WATER = FLUIDS.register(
+                "supercooled_water", () -> new BaseFlowingFluid.Source(PlanetaryFluids.supercooledWater()));
+        public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_SUPERCOOLED_WATER = FLUIDS.register(
+                "flowing_supercooled_water", () -> new BaseFlowingFluid.Flowing(PlanetaryFluids.supercooledWater()));
+        public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> MOLTEN_PLANETARY_ALLOY = FLUIDS.register(
+                "molten_planetary_alloy", () -> new BaseFlowingFluid.Source(PlanetaryFluids.moltenAlloy()));
+        public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_MOLTEN_PLANETARY_ALLOY = FLUIDS.register(
+                "flowing_molten_planetary_alloy", () -> new BaseFlowingFluid.Flowing(PlanetaryFluids.moltenAlloy()));
         public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> VOID_FLUID = FLUIDS.register(
                 "void_fluid", () -> new BaseFlowingFluid.Source(VoidFluid.properties()));
         public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_VOID_FLUID = FLUIDS.register(
@@ -69,6 +79,13 @@ public class ModFluids {
                         "molten_plasma",
                         MoltenPlasmaFluidType::new
                 );
+        public static final DeferredHolder<FluidType, FluidType> SUPERCOOLED_WATER_TYPE = FLUID_TYPES.register(
+                "supercooled_water", () -> new FluidType(FluidType.Properties.create()
+                        .temperature(240).canConvertToSource(false)
+                        .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                        .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+        public static final DeferredHolder<FluidType, MoltenMetalFluidType> MOLTEN_PLANETARY_ALLOY_TYPE = FLUID_TYPES.register(
+                "molten_planetary_alloy", () -> new MoltenMetalFluidType(0xFFFFFF));
         public static final DeferredHolder<FluidType, FluidType> VOID_FLUID_TYPE = FLUID_TYPES.register(
                 "void_fluid", () -> new FluidType(FluidType.Properties.create().canConvertToSource(false)));
         public static final DeferredHolder<FluidType, NutrientFluidType> NUTRIENT_FLUID_TYPE =

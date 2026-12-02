@@ -12,6 +12,7 @@ import mezz.jei.api.gui.placement.HorizontalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.network.chat.Component;
@@ -90,14 +91,20 @@ public class FusionRecipeCategory implements IRecipeCategory<FusionRecipe> {
         if (recipe.hasFourthInput()) {
             JeiSlots.input(builder, JeiLayout.FOURTH_INPUT_X, JeiLayout.FOURTH_INPUT_Y,
                     recipe.fourthInput(), recipe.fourthCount());
+            builder.addSlot(RecipeIngredientRole.CATALYST, JeiLayout.OUTPUT_X, JeiLayout.FOURTH_INPUT_Y)
+                    .setStandardSlotBackground()
+                    .addItemStack(new ItemStack(ModMachines.HIGH_ENERGY_MATTER_FUSION_MACHINE.getBlock()))
+                    .addRichTooltipCallback((slot, tip) -> tip.add(Component.translatable(
+                            "jei.inspiration.fusion.base_cost", recipe.duration(), recipe.energyPerTick())));
         }
     }
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, FusionRecipe recipe, IFocusGroup focuses) {
-        builder.addText(MachineRecipeText.baseLines(recipe.duration(), recipe.energyPerTick()),
-                        JeiLayout.WIDTH - 12, 20)
-                .setPosition(6, JeiLayout.TALL_TEXT_Y)
+        int multiplier = recipe.hasFourthInput() ? ModMachines.FUSION_T3.multiplier() : 1;
+        builder.addText(MachineRecipeText.baseLines(Math.ceilDiv(recipe.duration(), multiplier),
+                        recipe.energyPerTick() * multiplier), JeiLayout.WIDTH - 2, 20)
+                .setPosition(1, JeiLayout.TALL_TEXT_Y)
                 .setTextAlignment(HorizontalAlignment.CENTER);
     }
 }

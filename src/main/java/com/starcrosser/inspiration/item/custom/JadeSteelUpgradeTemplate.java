@@ -58,6 +58,11 @@ public final class JadeSteelUpgradeTemplate {
                 ENERGIZED_BASE_SLOT_ICONS);
     }
 
+    public static SmithingTemplateItem createEphemeral() {
+        return create("item.inspiration.ephemeral_alloy_upgrade", "upgrade.inspiration.ephemeral_alloy_upgrade",
+                List.of(vanillaIcon("item/empty_slot_sword"), vanillaIcon("item/empty_slot_pickaxe")));
+    }
+
     private static SmithingTemplateItem create(String keyPrefix, String upgradeTitleKey,
                                                List<ResourceLocation> baseSlotIcons) {
         return new SmithingTemplateItem(

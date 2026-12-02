@@ -20,6 +20,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(ItemTags.SWORDS).add(ModItems.EPHEMERAL_ALLOY_SWORD.get());
+        tag(ItemTags.PICKAXES).add(ModItems.EPHEMERAL_ALLOY_PICKAXE.get());
         tag(ItemTags.HEAD_ARMOR).add(ModItems.ENERGIZED_JADE_STEEL_HELMET.get());
         tag(ItemTags.CHEST_ARMOR).add(ModItems.ENERGIZED_JADE_STEEL_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(ModItems.ENERGIZED_JADE_STEEL_LEGGINGS.get());

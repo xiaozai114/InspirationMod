@@ -91,8 +91,9 @@ public class FluidExtractingRecipeCategory implements IRecipeCategory<FluidExtra
         lines.add(Component.translatable("jei.inspiration.fluid_extracting.output",
                 recipe.result().getAmount()));
 
-        builder.addText(lines, JeiLayout.WIDTH - 12, 24)
-                .setPosition(6, JeiLayout.TALL_TEXT_Y)
+        builder.addText(lines, JeiLayout.WIDTH - 2, JeiLayout.TALL_HEIGHT - JeiLayout.TALL_TEXT_Y)
+                .setLineSpacing(0)
+                .setPosition(1, JeiLayout.TALL_TEXT_Y)
                 .setTextAlignment(HorizontalAlignment.CENTER);
     }
 }

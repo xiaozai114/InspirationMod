@@ -1,0 +1,16 @@
+{
+  "type": "inspiration:injection",
+  "base": {
+    "item": "inspiration:jade_steel_upgrade_template"
+  },
+  "inject": {
+    "item": "inspiration:ephemeral_alloy"
+  },
+  "max_energy": 2500000,
+  "min_energy": 2000000,
+  "result": {
+    "count": 1,
+    "id": "inspiration:ephemeral_alloy_upgrade_template"
+  },
+  "tier": 3
+}

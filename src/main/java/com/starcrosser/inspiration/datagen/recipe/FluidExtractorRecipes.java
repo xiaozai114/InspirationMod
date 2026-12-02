@@ -1,6 +1,7 @@
 package com.starcrosser.inspiration.datagen.recipe;
 
 import com.starcrosser.inspiration.Inspiration;
+import com.starcrosser.inspiration.block.ModBlocks;
 import com.starcrosser.inspiration.fluid.ModFluids;
 import com.starcrosser.inspiration.machine.recipe.FluidExtractingRecipe;
 import com.starcrosser.inspiration.item.ModItems;
@@ -38,6 +39,12 @@ public final class FluidExtractorRecipes {
         melt(recipeOutput, "void_dew_to_void_fluid", Ingredient.of(ModItems.VOID_DEW.get()),
                 new FluidStack(ModFluids.Fluids.VOID_FLUID.get(), 1000));
 
+        melt(recipeOutput, "molten_planetary_alloy", Ingredient.of(ModItems.PLANETARY_ALLOY_BILLET.get()),
+                new FluidStack(ModFluids.Fluids.MOLTEN_PLANETARY_ALLOY.get(), FluidExtractingRecipe.INGOT_AMOUNT),
+                96_000, 2_000);
+        melt(recipeOutput, "supercooled_water", Ingredient.of(ModBlocks.FRIGID_ICE.get()),
+                new FluidStack(ModFluids.Fluids.SUPERCOOLED_WATER.get(), 1_000), 24_000, 1_500);
+
         for (Item item : BuiltInRegistries.ITEM) {
             FoodProperties food = item.getDefaultInstance().get(DataComponents.FOOD);
             if (food == null || food.nutrition() <= 0) {
@@ -54,11 +61,13 @@ public final class FluidExtractorRecipes {
     }
 
     private static void melt(RecipeOutput recipeOutput, String id, Ingredient input, FluidStack result) {
-        recipeOutput.accept(
-                ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "fluid_extracting/" + id),
-                new FluidExtractingRecipe(input, 1, result,
-                        FluidExtractingRecipe.DEFAULT_DURATION,
-                        FluidExtractingRecipe.DEFAULT_ENERGY_PER_TICK),
-                null);
+        melt(recipeOutput, id, input, result, FluidExtractingRecipe.DEFAULT_DURATION,
+                FluidExtractingRecipe.DEFAULT_ENERGY_PER_TICK);
+    }
+
+    private static void melt(RecipeOutput recipeOutput, String id, Ingredient input, FluidStack result,
+                             int duration, int energyPerTick) {
+        recipeOutput.accept(ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "fluid_extracting/" + id),
+                new FluidExtractingRecipe(input, 1, result, duration, energyPerTick), null);
     }
 }

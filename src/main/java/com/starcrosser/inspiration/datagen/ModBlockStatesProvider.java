@@ -40,6 +40,11 @@ public class ModBlockStatesProvider extends BlockStateProvider {
         // 青金石锭块
         // 无恒矿石
         simpleBlock(ModBlocks.TUNGSTEN_ORE.get(), cubeAll(ModBlocks.TUNGSTEN_ORE.get()));
+        simpleBlock(ModBlocks.FRIGID_ICE.get(), cubeAll(ModBlocks.FRIGID_ICE.get()));
+        simpleBlock(ModBlocks.SUPERCOOLED_WATER.get(), models().getBuilder("supercooled_water")
+                .texture("particle", mcLoc("block/water_still")));
+        simpleBlock(ModBlocks.MOLTEN_PLANETARY_ALLOY.get(), models().getBuilder("molten_planetary_alloy")
+                .texture("particle", modLoc("block/molten_planetary_alloy_still")));
         simpleBlock(ModBlocks.EPHEMERAL_ORE.get(), cubeAll(ModBlocks.EPHEMERAL_ORE.get()));
         simpleBlock(ModBlocks.CESIUM_SALT_ORE.get(), cubeAll(ModBlocks.CESIUM_SALT_ORE.get()));
         simpleBlock(ModBlocks.VOID_FLUID.get(), models().getBuilder("void_fluid")

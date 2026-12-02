@@ -3,8 +3,12 @@ package com.starcrosser.inspiration.client.jei;
 import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.injection.ModInjection;
 import com.starcrosser.inspiration.item.ModItems;
+import com.starcrosser.inspiration.material.LatticeBath;
+import com.starcrosser.inspiration.material.ModMaterials;
+import com.starcrosser.inspiration.client.jei.category.LatticeBathCategory;
 import com.starcrosser.inspiration.client.jei.category.AssemblingRecipeCategory;
 import com.starcrosser.inspiration.client.jei.category.FluidExtractingRecipeCategory;
+import com.starcrosser.inspiration.client.jei.category.CoolingCategory;
 import com.starcrosser.inspiration.client.jei.category.FusionRecipeCategory;
 import com.starcrosser.inspiration.client.jei.category.InjectionRecipeCategory;
 import com.starcrosser.inspiration.client.jei.category.RefiningRecipeCategory;
@@ -34,6 +38,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -63,8 +69,10 @@ public class InspirationJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(
                 new AssemblingRecipeCategory(guiHelper),
                 new FluidExtractingRecipeCategory(guiHelper),
+                new CoolingCategory(guiHelper),
                 new FusionRecipeCategory(guiHelper),
                 new InjectionRecipeCategory(guiHelper),
+                new LatticeBathCategory(guiHelper),
                 new RefiningRecipeCategory(guiHelper),
                 new ReshapingRecipeCategory(guiHelper),
                 new ResonanceCategory(guiHelper),
@@ -85,6 +93,9 @@ public class InspirationJeiPlugin implements IModPlugin {
             return;
         }
         RecipeManager recipeManager = level.getRecipeManager();
+        registration.addRecipes(ModJeiRecipeTypes.LATTICE_BATH, List.of(LatticeBath.values()));
+        registration.addItemStackInfo(new ItemStack(ModMaterials.PLANETARY_ALLOY.block().get()),
+                Component.translatable("jei.inspiration.planetary_alloy_block.base"));
         registration.addRecipes(ModJeiRecipeTypes.FUSION,
                 collect(recipeManager, ModRecipes.FUSION_TYPE.get()));
         registration.addRecipes(ModJeiRecipeTypes.RADIATION_ABSORPTION, List.of(
@@ -100,6 +111,7 @@ public class InspirationJeiPlugin implements IModPlugin {
                 collect(recipeManager, ModRecipes.ASSEMBLING_TYPE.get()));
         registration.addRecipes(ModJeiRecipeTypes.INJECTION,
                 collect(recipeManager, ModRecipes.INJECTION_TYPE.get()));
+        registration.addRecipes(ModJeiRecipeTypes.COOLING, collect(recipeManager, ModRecipes.COOLING_TYPE.get()));
         registration.addRecipes(ModJeiRecipeTypes.FLUID_EXTRACTING,
                 collect(recipeManager, ModRecipes.FLUID_EXTRACTING_TYPE.get()));
         registration.addRecipes(ModJeiRecipeTypes.REFINING,
@@ -147,6 +159,9 @@ public class InspirationJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(ModInjection.MATTER_BINDER, ModJeiRecipeTypes.INJECTION);
         registration.addRecipeCatalyst(ModInjection.INJECTION_GUN, ModJeiRecipeTypes.INJECTION);
         registration.addRecipeCatalyst(ModMachines.FLUID_EXTRACTOR, ModJeiRecipeTypes.FLUID_EXTRACTING);
+        registration.addRecipeCatalyst(ModMachines.COOLER, ModJeiRecipeTypes.COOLING);
+        registration.addRecipeCatalyst(ModMachines.ENERGIZED_COOLER, ModJeiRecipeTypes.COOLING);
+        registration.addRecipeCatalyst(ModMachines.HIGH_ENERGY_COOLER, ModJeiRecipeTypes.COOLING);
         registration.addRecipeCatalyst(ModMachines.RAW_REFINER, ModJeiRecipeTypes.REFINING);
         registration.addRecipeCatalyst(ModMultiblocks.STRUCTURE_SIMULATOR,
                 ModJeiRecipeTypes.STRUCTURE_PRODUCTION);

@@ -1,0 +1,23 @@
+{
+  "type": "inspiration:fusion",
+  "duration": 48000,
+  "energy_per_tick": 4000,
+  "first_input": {
+    "item": "inspiration:fire_bathed_mind_lattice"
+  },
+  "fourth_count": 16,
+  "fourth_input": {
+    "item": "minecraft:obsidian"
+  },
+  "result": {
+    "count": 1,
+    "id": "inspiration:planetary_alloy_billet"
+  },
+  "second_input": {
+    "item": "inspiration:spectrum_alloy"
+  },
+  "third_count": 9,
+  "third_input": {
+    "item": "minecraft:iron_block"
+  }
+}

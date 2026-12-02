@@ -1,9 +1,11 @@
 package com.starcrosser.inspiration.client.jei;
 
 import com.starcrosser.inspiration.Inspiration;
+import com.starcrosser.inspiration.material.LatticeBath;
 import com.starcrosser.inspiration.multiblock.data.StructureDataItem;
 import com.starcrosser.inspiration.injection.recipe.InjectionRecipe;
 import com.starcrosser.inspiration.machine.recipe.AssemblingRecipe;
+import com.starcrosser.inspiration.machine.recipe.CoolingRecipe;
 import com.starcrosser.inspiration.machine.recipe.FluidExtractingRecipe;
 import com.starcrosser.inspiration.machine.recipe.FusionRecipe;
 import com.starcrosser.inspiration.machine.recipe.RefiningRecipe;
@@ -22,6 +24,9 @@ import net.minecraft.world.item.ItemStack;
  * 每新增一种自定义配方类型，在这里加一个常量即可。
  */
 public final class ModJeiRecipeTypes {
+
+    public static final RecipeType<CoolingRecipe> COOLING =
+            RecipeType.create(Inspiration.MODID, "cooling", CoolingRecipe.class);
 
     /** 物质融合器。 */
     public static final RecipeType<FusionRecipe> FUSION =
@@ -69,6 +74,9 @@ public final class ModJeiRecipeTypes {
 
     public static final RecipeType<ItemStack> RADIATION_ABSORPTION =
             RecipeType.create(Inspiration.MODID, "radiation_absorption", ItemStack.class);
+
+    public static final RecipeType<LatticeBath> LATTICE_BATH =
+            RecipeType.create(Inspiration.MODID, "lattice_bath", LatticeBath.class);
 
     private ModJeiRecipeTypes() {
     }

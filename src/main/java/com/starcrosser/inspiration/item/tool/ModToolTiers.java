@@ -29,6 +29,13 @@ public final class ModToolTiers {
         return new DurabilityTier(tier, uses);
     }
 
+    /** Keep each inspiration tool's original tier and change its anvil repair material. */
+    public static Tier ephemeralUpgrade(Tier base, int uses) {
+        return new SimpleTier(base.getIncorrectBlocksForDrops(), uses, base.getSpeed(),
+                base.getAttackDamageBonus(), base.getEnchantmentValue(),
+                () -> Ingredient.of(ModMaterials.EPHEMERAL_ALLOY.item().get()));
+    }
+
     /**
      * 翡翠钢：由翡翠钢升级模板锻造出的高档材料，定位与下界合金互有胜负。
      * <p>

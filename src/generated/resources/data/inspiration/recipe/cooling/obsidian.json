@@ -1,0 +1,13 @@
+{
+  "type": "inspiration:cooling",
+  "duration": 200,
+  "energy_per_tick": 40,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:lava"
+  },
+  "item_output": {
+    "count": 1,
+    "id": "minecraft:obsidian"
+  }
+}

@@ -22,6 +22,19 @@ public final class FusionRecipes {
     }
 
     public static void build(RecipeOutput recipeOutput) {
+        recipeOutput.accept(ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "fusion/planetary_alloy_billet"),
+                new FusionRecipe(Ingredient.of(ModItems.FIRE_BATHED_MIND_LATTICE.get()), 1,
+                        Ingredient.of(ModMaterials.SPECTRUM_ALLOY.item().get()), 1,
+                        new ItemStack(ModItems.PLANETARY_ALLOY_BILLET.get()), 48_000, 4_000,
+                        Ingredient.of(Items.IRON_BLOCK), 9, Ingredient.of(Items.OBSIDIAN), 16), null);
+
+        recipeOutput.accept(ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "fusion/cold_steel"),
+                new FusionRecipe(Ingredient.of(Items.PACKED_ICE), Ingredient.of(Items.IRON_INGOT),
+                        new ItemStack(ModMaterials.COLD_STEEL.item().get()), 200, 40), null);
+        recipeOutput.accept(ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "fusion/blue_steel"),
+                new FusionRecipe(Ingredient.of(ModMaterials.COLD_STEEL.item().get()), Ingredient.of(Items.BLUE_ICE),
+                        new ItemStack(ModMaterials.BLUE_STEEL.item().get()), 400, 80), null);
+
         // 绿宝石 + 铁锭 -> 翡翠钢锭
         recipeOutput.accept(
                 ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "jade_steel_ingot_from_fusion"),

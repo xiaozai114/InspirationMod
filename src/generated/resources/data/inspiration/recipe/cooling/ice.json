@@ -1,0 +1,13 @@
+{
+  "type": "inspiration:cooling",
+  "duration": 100,
+  "energy_per_tick": 20,
+  "fluid_input": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "item_output": {
+    "count": 1,
+    "id": "minecraft:ice"
+  }
+}

@@ -29,6 +29,16 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.INSPIRRY.get(), "灵感浆果");
         add(ModItems.COKE.get(), "焦煤");
         add(ModItems.EXP_SWORD.get(), "灵感之剑");
+        add(ModItems.EPHEMERAL_ALLOY_SWORD.get(), "无恒合金剑");
+        add(ModItems.EPHEMERAL_ALLOY_PICKAXE.get(), "无恒合金镐");
+        add(ModItems.EPHEMERAL_ALLOY_UPGRADE_TEMPLATE.get(), "无恒合金升级模板");
+        add("upgrade.inspiration.ephemeral_alloy_upgrade", "无恒合金升级");
+        add("item.inspiration.ephemeral_alloy_upgrade.applies_to", "灵感之剑或灵感之镐");
+        add("item.inspiration.ephemeral_alloy_upgrade.ingredients", "无恒合金");
+        add("item.inspiration.ephemeral_alloy_upgrade.base_slot_description", "在此放置灵感之剑或灵感之镐");
+        add("item.inspiration.ephemeral_alloy_upgrade.additions_slot_description", "在此放置无恒合金");
+        add("tooltip.inspiration.ephemeral_alloy_sword.magic", "直接命中时额外造成目标最大生命值 %s%% 的魔法伤害。");
+        add("tooltip.inspiration.ephemeral_alloy_pickaxe.speed", "对钻石镐可采收的方块，基础挖掘速度提升至 %s 倍。");
         add(ModItems.STORM_SWORD.get(), "风暴军刀");
         add(ModItems.STICKY_AXE.get(), "灵感之斧");
         add(ModItems.HEAD_HUNTER_AXE.get(), "斩首者");
@@ -158,6 +168,16 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("item.inspiration.overworld_data", "主世界数据");
         add("item.inspiration.void_alloy", "虚空合金");
         add(ModItems.RESONANT_MIND_LATTICE.get(), "谐振思维晶格");
+        add(ModItems.FIRE_BATHED_MIND_LATTICE.get(), "浴火思维晶格");
+        add(ModItems.ICE_BATHED_MIND_LATTICE.get(), "浴冰思维晶格");
+        add(ModItems.PLANETARY_ALLOY_BILLET.get(), "行星合金粗胚");
+        add(ModBlocks.FRIGID_ICE.get(), "极寒冰");
+        add("fluid_type.inspiration.supercooled_water", "超冷水");
+        add(ModBlocks.SUPERCOOLED_WATER.get(), "超冷水");
+        add(ModItems.SUPERCOOLED_WATER_BUCKET.get(), "超冷水桶");
+        add("fluid_type.inspiration.molten_planetary_alloy", "液态行星合金");
+        add(ModBlocks.MOLTEN_PLANETARY_ALLOY.get(), "液态行星合金");
+        add(ModItems.MOLTEN_PLANETARY_ALLOY_BUCKET.get(), "液态行星合金桶");
         add(ModItems.RESONANT_INSPIRATION.get(), "谐振灵感");
         add(ModItems.RESONANT_END_ALLOY.get(), "谐振末地合金");
         add(ModItems.QUANTUM_INGOT.get(), "量子锭");
@@ -285,6 +305,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("jei.inspiration.machine.duration", "耗时：%s 刻");
         add("jei.inspiration.machine.energy_per_tick", "每刻耗电：%s FE");
         add("jei.inspiration.fluid_extracting", "流体提取");
+        add("tooltip.inspiration.machine.cooler", "配方类型：冷却\n速度 ×1，灵感充能 1 mB/刻，工艺流体单罐 8 B。");
+        add("tooltip.inspiration.machine.energized_cooler", "配方类型：冷却\n速度 ×2，灵感充能 2 mB/刻，工艺流体单罐 16 B。");
+        add("tooltip.inspiration.machine.high_energy_cooler", "配方类型：冷却\n速度 ×4，灵感充能 4 mB/刻，工艺流体单罐 32 B。");
         add("jei.inspiration.fluid_extracting.output", "产物：%s mB");
         add("jei.inspiration.refining", "原料精炼");
         add("jei.inspiration.refining.byproduct", "副产物");
@@ -300,6 +323,10 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("jei.inspiration.injection.role_inject", "注入物质");
         add("jei.inspiration.injection.role_base", "基底物质");
         add("jei.inspiration.injection.tier", "需求等级 %s 级");
+        add("jei.inspiration.planetary_alloy_block.base", "放在物质束缚器正下方，可进行三级及以下的注入。");
+        add("jei.inspiration.fusion.base_cost", "配方基准：%1$s 刻，%2$s FE/刻");
+        add("jei.inspiration.lattice_bath", "晶格浸泡");
+        add("jei.inspiration.lattice_bath.hint", "将谐振思维晶格扔进这种流体中。流体可重复使用。");
         add("jei.inspiration.injection.min_energy", "最小能量 %s FE");
         add("jei.inspiration.injection.max_energy", "最大能量 %s FE");
 

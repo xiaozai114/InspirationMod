@@ -72,6 +72,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.EXPLODING_CANDY);
                         // 灵感系列五件工具
                         output.accept(ModItems.EXP_SWORD);
+                        output.accept(ModItems.EPHEMERAL_ALLOY_UPGRADE_TEMPLATE);
+                        output.accept(ModItems.EPHEMERAL_ALLOY_SWORD);
+                        output.accept(ModItems.EPHEMERAL_ALLOY_PICKAXE);
                         output.accept(ModItems.STORM_SWORD);
                         output.accept(ModItems.STICKY_AXE);
                         output.accept(ModItems.HEAD_HUNTER_AXE);
@@ -126,6 +129,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MOLTEN_PLASMA_BUCKET.get());
                         output.accept(ModItems.NUTRIENT_FLUID_BUCKET.get());
                         output.accept(ModItems.VOID_FLUID_BUCKET.get());
+                        output.accept(ModItems.SUPERCOOLED_WATER_BUCKET);
+                        output.accept(ModItems.MOLTEN_PLANETARY_ALLOY_BUCKET);
                         output.accept(ModItems.VILLAGER_BRAIN);
                         output.accept(ModItems.ENDERMAN_BRAIN);
                         output.accept(ModItems.INACTIVE_BRAIN);
@@ -247,6 +252,10 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.VOID_PLASMA_INGOT);
                         output.accept(ModItems.VOID_ALLOY);
                         output.accept(ModItems.RESONANT_MIND_LATTICE);
+                        output.accept(ModItems.FIRE_BATHED_MIND_LATTICE);
+                        output.accept(ModItems.ICE_BATHED_MIND_LATTICE);
+                        output.accept(ModItems.PLANETARY_ALLOY_BILLET);
+                        output.accept(ModBlocks.FRIGID_ICE);
                         output.accept(ModItems.RESONANT_INSPIRATION);
                         output.accept(ModItems.RESONANT_END_ALLOY);
                         output.accept(ModItems.QUANTUM_INGOT);

@@ -39,6 +39,9 @@ public class ModItemModelsProvider extends ItemModelProvider {
         basicItem(ModItems.EXP_HOE.get());
         basicItem(ModItems.SCYTHE_OF_DEATH.get());
         basicItem(ModItems.EXP_SWORD.get());
+        basicItem(ModItems.EPHEMERAL_ALLOY_UPGRADE_TEMPLATE.get());
+        handheldItem(ModItems.EPHEMERAL_ALLOY_SWORD.get());
+        handheldItem(ModItems.EPHEMERAL_ALLOY_PICKAXE.get());
         basicItem(ModItems.EXP_PICKAXE.get());
         basicItem(ModItems.EXP_SHOVEL.get());
         basicItem(ModItems.CESIUM_SALT.get());
@@ -71,6 +74,12 @@ public class ModItemModelsProvider extends ItemModelProvider {
         basicItem(ModItems.ZERO_POINT_AMPLIFIER.get());
         basicItem(ModItems.VOID_ALLOY.get());
         basicItem(ModItems.RESONANT_MIND_LATTICE.get());
+        basicItem(ModItems.FIRE_BATHED_MIND_LATTICE.get());
+        basicItem(ModItems.ICE_BATHED_MIND_LATTICE.get());
+        basicItem(ModItems.PLANETARY_ALLOY_BILLET.get());
+        basicItem(ModItems.SUPERCOOLED_WATER_BUCKET.get());
+        basicItem(ModItems.MOLTEN_PLANETARY_ALLOY_BUCKET.get());
+        blockItem(ModBlocks.FRIGID_ICE.get());
         basicItem(ModItems.RESONANT_INSPIRATION.get());
         basicItem(ModItems.RESONANT_END_ALLOY.get());
         basicItem(ModItems.QUANTUM_INGOT.get());

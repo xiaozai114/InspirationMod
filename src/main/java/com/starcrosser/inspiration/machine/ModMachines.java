@@ -5,6 +5,7 @@ import com.hrznstudio.titanium.module.DeferredRegistryHelper;
 import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.machine.block.AlkalineReactorBlock;
 import com.starcrosser.inspiration.machine.block.CombustionGeneratorBlock;
+import com.starcrosser.inspiration.machine.block.CoolerBlock;
 import com.starcrosser.inspiration.machine.block.CoreDrillerBlock;
 import com.starcrosser.inspiration.machine.block.CultureTankBlock;
 import com.starcrosser.inspiration.machine.block.FluidExtractorBlock;
@@ -43,7 +44,7 @@ public class ModMachines {
     private static final MachineSpec FUSION_T2 = MachineSpec.of(2, 3, DyeColor.LIGHT_BLUE);
 
     /** 高能物质融合器：等级 3、四个输入槽，属性在强能机型基础上再翻倍。 */
-    private static final MachineSpec FUSION_T3 = MachineSpec.of(3, 4, DyeColor.PURPLE);
+    public static final MachineSpec FUSION_T3 = MachineSpec.of(3, 4, DyeColor.PURPLE);
 
     /** 物质重塑机：等级 1，2 个物品输入槽。 */
     private static final MachineSpec RESHAPER_T1 = MachineSpec.of(1, 2, DyeColor.GREEN);
@@ -108,6 +109,9 @@ public class ModMachines {
     public static BlockWithTile RTG_GENERATOR;
     /** 流体提取机：把材料熔成液态金属。 */
     public static BlockWithTile FLUID_EXTRACTOR;
+    public static BlockWithTile COOLER;
+    public static BlockWithTile ENERGIZED_COOLER;
+    public static BlockWithTile HIGH_ENERGY_COOLER;
     /** 原料精炼机：粗矿 / 盐 / 核废料 → 主产物 + 副产物。 */
     public static BlockWithTile RAW_REFINER;
     /** 培养缸：村民脑产灵感、末影人脑产思维晶体，消耗营养液与电力。 */
@@ -177,6 +181,13 @@ public class ModMachines {
                 "高能物质重塑机", "High-Energy Matter Reshaper",
                 () -> new MatterReshaperMachineBlock("high_energy_matter_reshaper", RESHAPER_T2,
                         () -> HIGH_ENERGY_MATTER_RESHAPER, 5.0F, 12.0F));
+
+        COOLER = MachineRegistry.register(registry, "cooler", "冷却机", "Cooler",
+                () -> new CoolerBlock("cooler", 1, () -> COOLER));
+        ENERGIZED_COOLER = MachineRegistry.register(registry, "energized_cooler", "强能冷却机", "Energized Cooler",
+                () -> new CoolerBlock("energized_cooler", 2, () -> ENERGIZED_COOLER));
+        HIGH_ENERGY_COOLER = MachineRegistry.register(registry, "high_energy_cooler", "高能冷却机", "High-Energy Cooler",
+                () -> new CoolerBlock("high_energy_cooler", 3, () -> HIGH_ENERGY_COOLER));
 
         FLUID_EXTRACTOR = MachineRegistry.register(registry, "fluid_extractor",
                 "流体提取机", "Fluid Extractor",

@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SpawnerBlockMixin",
-    "RadiationEffectLayerMixin"
+    "RadiationEffectLayerMixin",
+    "LivingEntityDamageAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

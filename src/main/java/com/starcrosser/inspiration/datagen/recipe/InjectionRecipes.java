@@ -22,6 +22,10 @@ public final class InjectionRecipes {
     }
 
     public static void build(RecipeOutput recipeOutput) {
+        injection(recipeOutput, "injection/energized_blue_steel",
+                Ingredient.of(ModMaterials.BLUE_STEEL.item().get()), Ingredient.of(ModItems.INSPIRATION.get()),
+                1, 80_000, 99_000, new ItemStack(ModMaterials.ENERGIZED_BLUE_STEEL.item().get()));
+
         // 翡翠钢锭 + 灵感 -> 注能翡翠钢（1 级：玄武岩合金块底座）
         injection(recipeOutput, "injection/energized_jade_steel",
                 Ingredient.of(ModMaterials.JADE_STEEL.item().get()),
@@ -118,6 +122,12 @@ public final class InjectionRecipes {
                 Ingredient.of(ModMaterials.ENERGIZED_JADE_STEEL.item().get()),
                 2, 500_000, 1_000_000,
                 new ItemStack(ModItems.ENERGIZED_JADE_STEEL_UPGRADE_TEMPLATE.get()));
+
+        injection(recipeOutput, "injection/ephemeral_alloy_upgrade_template",
+                Ingredient.of(ModItems.JADE_STEEL_UPGRADE_TEMPLATE.get()),
+                Ingredient.of(ModMaterials.EPHEMERAL_ALLOY.item().get()),
+                3, 2_000_000, 2_500_000,
+                new ItemStack(ModItems.EPHEMERAL_ALLOY_UPGRADE_TEMPLATE.get()));
 
         // 盖革计数器：铁锭（束缚器）注入铯锭（注入枪）
         // 能量窗口 150k~250k FE —— 下限很高，逼玩家先把注入枪充满再动手

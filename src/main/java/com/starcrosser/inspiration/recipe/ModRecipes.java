@@ -5,6 +5,8 @@ import com.starcrosser.inspiration.Inspiration;
 import com.starcrosser.inspiration.injection.recipe.InjectionRecipe;
 import com.starcrosser.inspiration.injection.recipe.InjectionRecipeSerializer;
 import com.starcrosser.inspiration.machine.recipe.AssemblingRecipe;
+import com.starcrosser.inspiration.machine.recipe.CoolingRecipe;
+import com.starcrosser.inspiration.machine.recipe.CoolingRecipeSerializer;
 import com.starcrosser.inspiration.machine.recipe.AssemblingRecipeSerializer;
 import com.starcrosser.inspiration.machine.recipe.FluidExtractingRecipe;
 import com.starcrosser.inspiration.machine.recipe.FluidExtractingRecipeSerializer;
@@ -37,6 +39,11 @@ public class ModRecipes {
             SERIALIZERS.register("right_click_block", RightClickBlockRecipeSerializer::new);
     public static final DeferredHolder<RecipeType<?>, RecipeType<RightClickBlockRecipe>> RIGHT_CLICK_BLOCK_TYPE =
             TYPES.register("right_click_block", () -> new RecipeType<>() {});
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CoolingRecipe>> COOLING_SERIALIZER =
+            SERIALIZERS.register("cooling", CoolingRecipeSerializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<CoolingRecipe>> COOLING_TYPE =
+            TYPES.register("cooling", () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "cooling")));
 
     // 物质融合器配方
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FusionRecipe>> FUSION_SERIALIZER =

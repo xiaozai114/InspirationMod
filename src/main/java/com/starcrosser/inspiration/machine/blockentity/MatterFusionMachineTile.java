@@ -4,6 +4,7 @@ import com.hrznstudio.titanium.annotation.Save;
 import com.hrznstudio.titanium.block.BasicTileBlock;
 import com.hrznstudio.titanium.component.inventory.SidedInventoryComponent;
 import com.hrznstudio.titanium.component.progress.ProgressBarComponent;
+import com.starcrosser.inspiration.machine.ModMachines;
 import com.starcrosser.inspiration.machine.plugin.PluginEnergyStorage;
 import com.starcrosser.inspiration.machine.recipe.FusionRecipe;
 import com.starcrosser.inspiration.machine.recipe.FusionRecipeInput;
@@ -41,6 +42,8 @@ public class MatterFusionMachineTile extends BatchProcessingTile<MatterFusionMac
 
     /** tier 1 的每刻最大输入功率（FE）。 */
     public static final int BASE_MAX_ENERGY_INPUT = 1_000;
+    /** 四槽机的基准输入功率，乘以三级倍率后每次最多接收 16,000 FE。 */
+    private static final int HIGH_ENERGY_BASE_INPUT = 4_000;
 
     /** tier 1 每刻消耗的灵感充能（mB）。 */
     public static final int BASE_CHARGE_PER_TICK = 1;
@@ -108,7 +111,7 @@ public class MatterFusionMachineTile extends BatchProcessingTile<MatterFusionMac
 
     @Override
     protected int maxEnergyInput() {
-        return BASE_MAX_ENERGY_INPUT;
+        return ModMachines.FUSION_T3.equals(spec()) ? HIGH_ENERGY_BASE_INPUT : BASE_MAX_ENERGY_INPUT;
     }
 
     @Override

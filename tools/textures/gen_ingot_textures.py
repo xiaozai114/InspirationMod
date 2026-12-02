@@ -23,6 +23,9 @@ TEMPLATE = "jade_steel_ingot"
 
 # 每种锭的配色：由暗到亮两端，中间按模板的亮度档位线性插值。
 PALETTES = {
+    "cold_steel_ingot": ((49, 70, 85), (221, 245, 248)),
+    "blue_steel_ingot": ((19, 43, 86), (112, 180, 229)),
+    "energized_blue_steel_ingot": ((33, 39, 112), (160, 240, 255)),
     # 等离子锭：天蓝主色，暗部偏深蓝，亮部接近白青
     "plasma_ingot": ((0x14, 0x5E, 0x8C), (0x9B, 0xF2, 0xFF)),
     # 玄武岩合金：玄武灰蓝，暗部近黑，亮部是中灰
@@ -60,6 +63,7 @@ ALPHA = {
 }
 
 SPARKLES = {
+    "energized_blue_steel_ingot": [(5, 8), (10, 6)],
     "mind_matrix_ingot": [(4, 6), (11, 5), (7, 11)],
     # 注能锭：星点比思维矩阵锭更密，突出「灌满了灵感」的感觉
     "energized_lapis_ingot": [(5, 5), (10, 7), (7, 10)],
