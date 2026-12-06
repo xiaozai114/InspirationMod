@@ -13,7 +13,7 @@
 | Titanium（机器框架） | 1.21-4.0.51 |
 | JEI | 19.70.0.469（`compileOnly` + `localRuntime`） |
 | Multiblocked2 / LDLib2 | 21.1.2 / 2.2.45（只借结构层） |
-| Java | 21（`gradle.properties` 里固定了 `org.gradle.java.home`） |
+| Java | 21。终端的 `JAVA_HOME` 和 IDEA 的 Gradle JVM 使用本机的同一套 JDK |
 
 ## 2. 代码结构
 

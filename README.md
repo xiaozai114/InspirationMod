@@ -67,8 +67,15 @@ src/main/java/com/starcrosser/inspiration/
 
 ## 构建
 
-`./gradlew build` / `compileJava` / `runData`（改配方、语言、模型后必跑）/ `runClient` / `runServer`。
-验证手法与常见坑见[源码树 README](src/main/java/com/starcrosser/inspiration/README.md)。
+每台设备使用 JDK 21 和仓库自带的 Gradle Wrapper。在终端将 `JAVA_HOME` 指向本机的 JDK 21 安装目录。在 IntelliJ IDEA 中打开含 `settings.gradle` 的项目根目录，到「设置 → 构建工具 → Gradle」选用项目的 Wrapper，并将 Gradle JVM 指向同一 JDK。首次导入需联网下载依赖。
+
+| 操作 | Windows PowerShell | Linux / macOS |
+| --- | --- | --- |
+| 启动开发客户端 | `.\gradlew.bat runClient` | `sh ./gradlew runClient` |
+| 构建模组 JAR | `.\gradlew.bat build` | `sh ./gradlew build` |
+| 更新配方、语言和模型等生成资源 | `.\gradlew.bat runData` | `sh ./gradlew runData` |
+
+JAR 输出到 `build/libs/`。多设备分工、任务分支授权和换机交接见 [AGENTS.md](AGENTS.md)。
 
 ## 内容速览
 
