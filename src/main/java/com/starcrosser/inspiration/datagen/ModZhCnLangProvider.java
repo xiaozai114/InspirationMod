@@ -203,7 +203,6 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("void_energy.stage.weak", "虚弱");
         add("void_energy.stage.climbing", "攀升");
         add("void_energy.stage.plateau", "高原");
-        add("void_energy.stage.oscillating", "震荡");
         add("void_energy.stage.peak", "山巅");
         add("void_energy.stage.dangerous", "危险");
         add("void_energy.stage.celestial", "天界");
@@ -331,9 +330,11 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("jei.inspiration.refining.byproduct", "副产物");
         add("jei.inspiration.refining.recycling", "装回收升级可让副产物翻倍");
         add("jei.inspiration.void_injection", "虚空注入");
-        add("jei.inspiration.void_injection.cost", "消耗能量的 10%");
-        add("jei.inspiration.void_injection.window", "成本 %s~%s ve");
-        add("jei.inspiration.void_injection.cluster", "团簇需 %s~%s ve");
+        add("jei.inspiration.void_injection.cost", "团簇能量 × 10%（向下取整，最低 1 VE）");
+        add("jei.inspiration.void_injection.window", "有效消耗：%s 至 %s VE");
+        add("jei.inspiration.void_injection.cluster", "团簇能量：%s 至 %s VE");
+        add("jei.inspiration.void_injection.outcome", "低于下限会损失材料，高于上限会爆炸。");
+        add("jei.inspiration.void_injection.unreachable", "没有团簇能量能满足此配方");
         add("jei.inspiration.void_condensation", "虚空能量凝聚");
         add("jei.inspiration.void_condensation.intake", "每刻 16 ve + 500 FE");
         add("jei.inspiration.void_condensation.ratio", "每 %s ve（%s 刻）产出 1 个");

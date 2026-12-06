@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
  * 虚空能量团簇：占据一格、无碰撞的漂浮能量体。
  * <p>
  * 能量上限按 int 收口（{@link #MAX_ENERGY}），阶段效果全部在服务端结算：
- * 攀升自减、震荡随机抖动、危险阶段有概率自爆。能量归零并持续
+ * 每刻按起始能量决定自然衰减量与自爆几率。能量归零并持续
  * {@link #EMPTY_LIFETIME} 刻之后自行消散 —— 提取器一旦重新充能就会被拉回来。
  */
 public class VoidClusterEntity extends Entity {
@@ -80,7 +80,7 @@ public class VoidClusterEntity extends Entity {
         emptyTicks = 0;
 
         VoidClusterStage stage = stage();
-        setEnergy(energy() + stage.tickDelta(getRandom()));
+        setEnergy(energy() + stage.tickDelta());
         if (stage.rollsExplosion(getRandom())) {
             explode();
         }

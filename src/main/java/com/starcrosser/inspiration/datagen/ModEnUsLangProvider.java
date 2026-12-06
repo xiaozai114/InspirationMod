@@ -202,7 +202,6 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("void_energy.stage.weak", "Weak");
         add("void_energy.stage.climbing", "Climbing");
         add("void_energy.stage.plateau", "Plateau");
-        add("void_energy.stage.oscillating", "Oscillating");
         add("void_energy.stage.peak", "Peak");
         add("void_energy.stage.dangerous", "Dangerous");
         add("void_energy.stage.celestial", "Celestial");
@@ -325,9 +324,11 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("jei.inspiration.refining.byproduct", "Byproduct");
         add("jei.inspiration.refining.recycling", "A Recycling Upgrade doubles byproducts");
         add("jei.inspiration.void_injection", "Void Injection");
-        add("jei.inspiration.void_injection.cost", "Spends 10% energy");
-        add("jei.inspiration.void_injection.window", "Cost %s~%s ve");
-        add("jei.inspiration.void_injection.cluster", "Cluster %s~%s ve");
+        add("jei.inspiration.void_injection.cost", "Uses 10% of cluster energy, rounded down (at least 1 VE).");
+        add("jei.inspiration.void_injection.window", "Valid cost: %s to %s VE");
+        add("jei.inspiration.void_injection.cluster", "Cluster energy: %s to %s VE");
+        add("jei.inspiration.void_injection.outcome", "Below range: inputs lost. Above range: explosion.");
+        add("jei.inspiration.void_injection.unreachable", "No cluster can meet this range");
         add("jei.inspiration.void_condensation", "Void Condensation");
         add("jei.inspiration.void_condensation.intake", "16 ve + 500 FE per tick");
         add("jei.inspiration.void_condensation.ratio", "1 unit per %s ve (%s ticks)");

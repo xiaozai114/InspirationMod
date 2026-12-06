@@ -10,28 +10,25 @@ import net.minecraft.util.RandomSource;
  */
 public enum VoidClusterStage {
 
-    WEAK("weak", 0, 1_000, 0xFF6E6E6E),
-    CLIMBING("climbing", 1_000, 2_000, 0xFF7BD389),
-    PLATEAU("plateau", 2_000, 4_000, 0xFF58A6D6),
-    OSCILLATING("oscillating", 4_000, 8_000, 0xFFC77DFF),
-    PEAK("peak", 8_000, 32_000, 0xFFFFC300),
-    DANGEROUS("dangerous", 32_000, 36_000, 0xFFFF5252),
-    CELESTIAL("celestial", 36_000, Integer.MAX_VALUE, 0xFFFFFFFF);
-
-    /** 震荡阶段的随机区间（含两端）。 */
-    private static final int OSCILLATE_MIN = -60;
-    private static final int OSCILLATE_MAX = 50;
+    WEAK("weak", 0, 1_000, 0xFF6E6E6E, 0),
+    CLIMBING("climbing", 1_000, 2_000, 0xFF7BD389, -2),
+    PLATEAU("plateau", 2_000, 8_000, 0xFF58A6D6, -4),
+    PEAK("peak", 8_000, 32_000, 0xFFFFC300, -8),
+    DANGEROUS("dangerous", 32_000, 36_000, 0xFFFF5252, 0),
+    CELESTIAL("celestial", 36_000, Integer.MAX_VALUE, 0xFFFFFFFF, -16);
 
     private final String key;
     private final int min;
     private final int max;
     private final int color;
+    private final int tickDelta;
 
-    VoidClusterStage(String key, int min, int max, int color) {
+    VoidClusterStage(String key, int min, int max, int color, int tickDelta) {
         this.key = key;
         this.min = min;
         this.max = max;
         this.color = color;
+        this.tickDelta = tickDelta;
     }
 
     public static VoidClusterStage of(int energy) {
@@ -60,12 +57,8 @@ public enum VoidClusterStage {
     }
 
     /** 这一阶段每刻对自身能量的修正；自爆与否不在这里处理。 */
-    public int tickDelta(RandomSource random) {
-        return switch (this) {
-            case CLIMBING -> -2;
-            case OSCILLATING -> random.nextInt(OSCILLATE_MAX - OSCILLATE_MIN + 1) + OSCILLATE_MIN;
-            default -> 0;
-        };
+    public int tickDelta() {
+        return tickDelta;
     }
 
     /** 危险阶段每刻 1% 概率自爆。 */
