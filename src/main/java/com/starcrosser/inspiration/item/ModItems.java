@@ -353,6 +353,10 @@ public class ModItems {
         return ITEMS.register(id, () -> new DimensionDataItem(new Item.Properties().rarity(Rarity.RARE), table));
     }
 
+    /** 红石线圈：红石锭 + 金锭重塑而成，装进灵感发生器提高并行。 */
+    public static final DeferredItem<Item> REDSTONE_COIL =
+            ITEMS.register("redstone_coil", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+
     /** 虚空护目镜：头部装备，+2 护甲，戴着能看见团簇里的 ve。 */
     public static final DeferredItem<Item> VOID_GOGGLES =
             ITEMS.register("void_goggles", () -> new com.starcrosser.inspiration.item.armor.VoidGogglesItem());

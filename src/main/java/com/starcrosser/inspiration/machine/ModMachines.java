@@ -11,6 +11,7 @@ import com.starcrosser.inspiration.machine.block.CultureTankBlock;
 import com.starcrosser.inspiration.machine.block.FluidExtractorBlock;
 import com.starcrosser.inspiration.machine.block.InspirationAssemblerBlock;
 import com.starcrosser.inspiration.machine.block.InspirationFurnaceBlock;
+import com.starcrosser.inspiration.machine.block.InspirationGeneratorBlock;
 import com.starcrosser.inspiration.machine.block.MatterFusionMachineBlock;
 import com.starcrosser.inspiration.machine.block.MatterReshaperMachineBlock;
 import com.starcrosser.inspiration.machine.block.MineralTwisterBlock;
@@ -40,6 +41,10 @@ public class ModMachines {
 
     /** 物质融合机：等级 1，2 个物品输入槽。 */
     private static final MachineSpec FUSION_T1 = MachineSpec.of(1, 2, DyeColor.LIGHT_BLUE);
+
+    /** 灵感发生器：等级 1，没有输入槽（线圈与产物各有专槽）。 */
+    private static final MachineSpec INSPIRATION_GENERATOR_T1 =
+            MachineSpec.of(1, 0, DyeColor.PINK);
     /** 强能物质融合机：等级 2，3 个物品输入槽。 */
     private static final MachineSpec FUSION_T2 = MachineSpec.of(2, 3, DyeColor.LIGHT_BLUE);
 
@@ -103,6 +108,8 @@ public class ModMachines {
     /** 高能物质重塑机：与物质重塑机共用配方，数值翻倍且无额外效果。 */
     public static BlockWithTile HIGH_ENERGY_MATTER_RESHAPER;
     public static BlockWithTile COMBUSTION_GENERATOR;
+    /** 灵感发生器：吃充能与电，按线圈并行产灵感碎片。 */
+    public static BlockWithTile INSPIRATION_GENERATOR;
     /** 碱性发电机：烧碱性物质发电的发电机，无副产物、无辐射。 */
     public static BlockWithTile ALKALINE_REACTOR;
     /** RTG反应堆：烧放射性物质发电，代价是往区块里放辐射。 */
@@ -229,6 +236,10 @@ public class ModMachines {
         // 发电类：不跑配方，只烧燃料往外输电
         COMBUSTION_GENERATOR = MachineRegistry.register(registry, "combustion_generator",
                 "简易火力发电机", "Basic Combustion Generator", CombustionGeneratorBlock::new);
+        INSPIRATION_GENERATOR = MachineRegistry.register(registry, "inspiration_generator",
+                "灵感发生器", "Inspiration Generator",
+                () -> new InspirationGeneratorBlock("inspiration_generator", INSPIRATION_GENERATOR_T1,
+                        () -> INSPIRATION_GENERATOR, 4.0F, 9.0F));
         ALKALINE_REACTOR = MachineRegistry.register(registry, "alkaline_reactor",
                 "碱性发电机", "Alkaline Generator", AlkalineReactorBlock::new);
         RTG_GENERATOR = MachineRegistry.register(registry, "rtg_generator",

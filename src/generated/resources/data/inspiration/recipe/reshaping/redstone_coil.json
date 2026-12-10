@@ -1,0 +1,15 @@
+{
+  "type": "inspiration:reshaping",
+  "duration": 200,
+  "energy_per_tick": 100,
+  "input": {
+    "item": "inspiration:redstone_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "inspiration:redstone_coil"
+  },
+  "second_input": {
+    "item": "minecraft:gold_ingot"
+  }
+}

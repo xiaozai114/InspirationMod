@@ -75,6 +75,11 @@ public final class ReshapingRecipes {
                 new ItemStack(ModItems.SCULK_ALLOY_DRILL_BIT.get()),
                 PLASMA_DURATION, PLASMA_ENERGY_PER_TICK);
 
+        // 红石锭 + 金锭 -> 红石线圈（灵感发生器的并行插件）
+        reshaping(recipeOutput, "reshaping/redstone_coil", 1,
+                Ingredient.of(ModMaterials.REDSTONE.item().get()), Ingredient.of(Items.GOLD_INGOT),
+                new ItemStack(ModItems.REDSTONE_COIL.get()), 200, 100);
+
         // 弱化核心 -> 零点模块：零点能发电机的核心部件
         reshaping(recipeOutput, "reshaping/null_point_module", 1,
                 Ingredient.of(ModItems.WEAKENED_CORE.get()), null,

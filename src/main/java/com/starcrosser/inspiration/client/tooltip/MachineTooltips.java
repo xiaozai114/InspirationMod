@@ -63,7 +63,9 @@ public final class MachineTooltips {
             "void_energy_relay",
             "void_injection_gun",
             "mineral_simulator",
-            "high_energy_matter_fusion_machine");
+            "high_energy_matter_fusion_machine",
+            "inspiration_generator",
+            "redstone_coil");
 
     private MachineTooltips() {
     }

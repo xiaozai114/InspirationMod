@@ -168,6 +168,11 @@ public final class MachineBlockRecipes {
                         has(ModInjection.INJECTION_GUN.getBlock()))
                 .save(recipeOutput);
 
+        // 灵感发生器：5 铁锭 + 3 白铜锭 + 1 强化核心
+        machine(recipeOutput, ModMachines.INSPIRATION_GENERATOR.getBlock(),
+                Items.IRON_INGOT, ModMaterials.CUPRONICKEL.item().get(),
+                ModItems.REINFORCED_CORE.get(), null, ModItems.REINFORCED_CORE.get());
+
         // 高能物质融合器：4 无恒合金 + 4 压缩红石锭 + 1 高能核心，中间放强能物质融合机
         machine(recipeOutput, ModMachines.HIGH_ENERGY_MATTER_FUSION_MACHINE.getBlock(),
                 ModMaterials.EPHEMERAL_ALLOY.item().get(), ModItems.COMPRESSED_REDSTONE_INGOT.get(),

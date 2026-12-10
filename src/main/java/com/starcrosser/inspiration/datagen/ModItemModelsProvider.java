@@ -61,6 +61,7 @@ public class ModItemModelsProvider extends ItemModelProvider {
         basicItem(ModItems.INACTIVE_BRAIN.get());
         basicItem(ModItems.PARASITE.get());
         basicItem(ModItems.MECHANICAL_PARASITE.get());
+        basicItem(ModItems.REDSTONE_COIL.get());
         basicItem(ModItems.OVERWORLD_DATA.get());
         basicItem(ModItems.NETHER_DATA.get());
         basicItem(ModItems.END_DATA.get());

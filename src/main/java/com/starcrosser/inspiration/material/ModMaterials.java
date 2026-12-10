@@ -204,6 +204,12 @@ public final class ModMaterials {
             .block(true)
             .register();
 
+    /** 白铜：铜锭 + 镍锭融合出来的铜镍合金，灵感发生器的次材料。 */
+    public static final InspirationMaterial CUPRONICKEL = InspirationMaterial.create("cupronickel")
+            .name("白铜", "Cupronickel")
+            .rarity(Rarity.UNCOMMON)
+            .register();
+
     /** 粗镍精炼的副产物为铂尘。 */
     public static final InspirationMaterial PLATINUM = InspirationMaterial.create("platinum")
             .name("铂", "Platinum")

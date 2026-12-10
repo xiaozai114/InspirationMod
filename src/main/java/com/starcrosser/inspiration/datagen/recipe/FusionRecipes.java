@@ -49,6 +49,14 @@ public final class FusionRecipes {
                         new ItemStack(ModMaterials.BASALT_ALLOY.item().get(), 2), 400, 120),
                 null);
 
+        // 铜锭 + 镍锭 -> 2 白铜锭
+        recipeOutput.accept(
+                ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "cupronickel_from_fusion"),
+                new FusionRecipe(Ingredient.of(Items.COPPER_INGOT),
+                        Ingredient.of(ModMaterials.NICKEL.item().get()),
+                        new ItemStack(ModMaterials.CUPRONICKEL.item().get(), 2), 400, 120),
+                null);
+
         // 思维晶体 + 紫水晶 + 下界石英 -> 思维矩阵锭（三材料配方，只有强能机型能做）
         recipeOutput.accept(
                 ResourceLocation.fromNamespaceAndPath(Inspiration.MODID, "mind_matrix_ingot_from_fusion"),
