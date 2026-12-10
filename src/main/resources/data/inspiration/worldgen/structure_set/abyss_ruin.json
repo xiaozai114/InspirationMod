@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20261210,
+    "spacing": 32,
+    "separation": 8,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "inspiration:abyss_ruin",
+      "weight": 1
+    }
+  ]
+}

@@ -201,6 +201,7 @@ public final class ModMaterials {
     public static final InspirationMaterial NICKEL = InspirationMaterial.create("nickel")
             .name("镍", "Nickel")
             .nugget(true)
+            .block(true)
             .register();
 
     /** 粗镍精炼的副产物为铂尘。 */

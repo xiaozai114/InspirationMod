@@ -163,6 +163,22 @@ public final class CraftingRecipes {
                 .unlockedBy(getHasName(ModItems.UNSTABLE_CORE.get()), has(ModItems.UNSTABLE_CORE.get()))
                 .save(recipeOutput);
 
+        // 镍：9 锭 <-> 1 块（深渊遗迹里会直接生成镍块）
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModMaterials.NICKEL.block().get())
+                .pattern("NNN")
+                .pattern("NNN")
+                .pattern("NNN")
+                .define('N', ModMaterials.NICKEL.item().get())
+                .unlockedBy(getHasName(ModMaterials.NICKEL.item().get()),
+                        has(ModMaterials.NICKEL.item().get()))
+                .save(recipeOutput);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModMaterials.NICKEL.item().get(), 9)
+                .requires(ModMaterials.NICKEL.block().get())
+                .unlockedBy(getHasName(ModMaterials.NICKEL.block().get()),
+                        has(ModMaterials.NICKEL.block().get()))
+                .save(recipeOutput, "nickel_ingots_from_block");
+
         // 注能红石：9 锭 <-> 1 块（注入到块上才压得出压缩红石锭）
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModMaterials.ENERGIZED_REDSTONE.block().get())
                 .pattern("RRR")

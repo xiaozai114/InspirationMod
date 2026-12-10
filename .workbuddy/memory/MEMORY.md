@@ -66,7 +66,10 @@
 - **一个锭类材料 = `ModMaterials` 里一行声明**：锭 + 方块 + 方块物品 + 碱性/辐射 data_map
   一次注册完；语言/物品模型/方块状态/战利品表由各 Provider 遍历 `ALL` 生成。**加材料只需改一处**。
 - **开关**：锭本体总是生成；`block`/`nugget`/`grit`/`molten` 各自一个开关，默认全关。
-  `molten(true)` 会**抛异常**（尚未纳入材料声明）；液态等离子单独实现在 `fluid/MoltenPlasma`。
+  `molten(true)` 已可用（`MoltenMetals` 统一登记，贴图脚本只补缺失文件）；液态等离子仍是手写实现。
+- ⚠️ **`runServer` 的工作目录是 `run/`**：脚本里写相对路径会落到 `run/src/...`，要写 `../src/...`。
+- ⚠️ **Modrinth 依赖要用版本 ID**（`maven.modrinth:xxx:<versionId>`），填版本号会 404；
+  `maven.neoforged.net` 在本机常超时，`localRuntime` 解析不动时可临时注释再 `runServer`。
 - **分数辐射 = 分子 + 周期两张表**：`radiation` 写分子（粒沿用锭的数）、
   `radiation_denominator` 写周期（锭 1 / 粒 9 / 尘 81），语义「每 N 秒释放 M 点」。
   ⚠️ **RTG 只收周期为 1 的燃料**。

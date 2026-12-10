@@ -23,6 +23,7 @@ D:/programfiles/conda/python.exe tools/textures/gen_plugin_textures.py <插件�
 | `gen_inspiration_fragments.py` / `gen_inspiration_charge_fluid.py` | 灵感碎片 / 灵感充能流体 |
 | `gen_inspiration_crystal_blocks.py` | 四种结晶方块 |
 | `gen_ingot_textures.py` | 同形异色锭（按亮度重映射到目标调色板，新增配色往 `PALETTES` 加一行；白色星点往 `SPARKLES` 加） |
+| `gen_nickel_block.py` | 镍块（以原版铁块为形状模板，配色取 `palettes.py` 的 `nickel`，两条端点与镍锭完全一致；模板 `vanilla/iron_block.png` 从 NeoForge 的 client-extra 包解出） |
 | `gen_nugget_textures.py` | 粒（形状模板取原版铁粒，配色与锭共用 `palettes.py`；哪些金属有粒写在 `NUGGETS` 里，要和 `ModMaterials` 的开关一致） |
 | `gen_grit_textures.py` | 尘 = **粉的等比缩小**（模板 `base/dust_base.png`，按 `SCALE = 0.6` 围绕粉堆中心缩小到 7×7，再换色；有尘的金属写在 `GRITS`） |
 | `recolor.py` / `palettes.py` | 上面三个脚本的公共部分：按亮度重映射的实现，以及精炼金属的配色表（改色只改 `palettes.py` 一处，三个脚本重跑） |
